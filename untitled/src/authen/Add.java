@@ -14,9 +14,10 @@ public class Add {
         this.pass=pass;
         this.who=who;
     }
-
     public  boolean added() throws SQLException {
         try {
+            Password_Encryption enc=new Password_Encryption();
+            this.pass=enc.hash_pass(this.pass);
             String q1 = "INSERT login (who,email_id,password) VALUES(?,?,?)";
             Connection conect=Conector.getConnection();
             PreparedStatement pstmt = conect.prepareStatement(q1);

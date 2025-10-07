@@ -10,10 +10,10 @@ public class Main {
         DATA da = new DATA();
         da.new_func();
         System.out.println("\nchang");
-
-//        Add ad = new Add("abc@gm.com", "taran", "student");
-//        boolean check = ad.added();
-        Ch_Login chl=new Ch_Login("abc@gm.com","taran","student");
+//
+        Add ad = new Add("ab@gm.com", "taran", "student");
+        boolean check = ad.added();
+        Ch_Login chl=new Ch_Login("ab@gm.com","Mannu","student");
         boolean ch=chl.chl();
         if(ch){
             System.out.println("FounDed");
@@ -24,6 +24,15 @@ public class Main {
         if(sh){
             System.out.println("pass change");
         }
+
+//checking encryption;
+//        Password_Encryption enc = new Password_Encryption();
+//
+//        String hashed = enc.hash_pass("MySecret123");
+//        System.out.println("Hashed password: " + hashed);
+//
+//        boolean correct = enc.check_pass("MySecret123", hashed);
+//        System.out.println("Match: " + correct);
 
     }
 
