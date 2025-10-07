@@ -11,19 +11,21 @@ public class Main {
         da.new_func();
         System.out.println("\nchang");
 //
-        Add ad = new Add("ab@gm.com", "taran", "student");
-        boolean check = ad.added();
-        Ch_Login chl=new Ch_Login("ab@gm.com","Mannu","student");
-        boolean ch=chl.chl();
-        if(ch){
-            System.out.println("FounDed");
-        }
-
-        Change_Pass chang=new Change_Pass("abc@gm.com","Mannu");
-        boolean sh=chang.ch_pass();
-        if(sh){
-            System.out.println("pass change");
-        }
+//        Add ad = new Add("ab@gm.com", "taran", "student");
+//        boolean check = ad.added();
+//        Ch_Login chl=new Ch_Login("ab@gm.com","Mannu","student");
+//        boolean ch=chl.chl();
+//        if(ch){
+//            System.out.println("FounDed");
+//        }
+//
+//        Change_Pass chang=new Change_Pass("abc@gm.com","Mannu");
+//        boolean sh=chang.ch_pass();
+//        if(sh){
+//            System.out.println("pass change");
+//        }
+        Remove rm=new Remove("student@example.com");
+        boolean rmov=rm.removed();
 
 //checking encryption;
 //        Password_Encryption enc = new Password_Encryption();
