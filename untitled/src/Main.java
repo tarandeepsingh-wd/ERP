@@ -18,6 +18,13 @@ public class Main {
         if(ch){
             System.out.println("FounDed");
         }
+
+        Change_Pass chang=new Change_Pass("abc@gm.com","Mannu");
+        boolean sh=chang.ch_pass();
+        if(sh){
+            System.out.println("pass change");
+        }
+
     }
 
 

@@ -1,5 +1,6 @@
 package authen;
 import java.sql.*;
+//Ch_login is used to check login  wtheather it exist or not
 public class Ch_Login {
     private String email;
    private  String pass;
