@@ -1,5 +1,7 @@
 import database.*;
 import authen.*;
+import ui.Login_panel;
+
 import java.sql.*;
 
 public class Main {
@@ -11,8 +13,8 @@ public class Main {
         da.new_func();
         System.out.println("\nchang");
 //
-//        Add ad = new Add("ab@gm.com", "taran", "student");
-//        boolean check = ad.added();
+        Add ad = new Add("abcd@gm.com", "taran", "student");
+        boolean check = ad.added();
 //        Ch_Login chl=new Ch_Login("ab@gm.com","Mannu","student");
 //        boolean ch=chl.chl();
 //        if(ch){
@@ -24,8 +26,8 @@ public class Main {
 //        if(sh){
 //            System.out.println("pass change");
 //        }
-        Remove rm=new Remove("student@example.com");
-        boolean rmov=rm.removed();
+//        Remove rm=new Remove("student@example.com");
+//        boolean rmov=rm.removed();
 
 //checking encryption;
 //        Password_Encryption enc = new Password_Encryption();
@@ -35,6 +37,8 @@ public class Main {
 //
 //        boolean correct = enc.check_pass("MySecret123", hashed);
 //        System.out.println("Match: " + correct);
+        Login_panel lp=new Login_panel();
+        lp.add_login_panel();
 
     }
 
