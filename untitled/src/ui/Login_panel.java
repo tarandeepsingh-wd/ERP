@@ -13,7 +13,7 @@ public class Login_panel extends login_frame {
 
     public void add_login_panel(){
         login_frame fr = new login_frame();
-        fr.giveFrame();  // initializes fm and cards
+        login_frame.giveFrame();  // initializes fm and cards
 
         // === Background Image ===
         ImageIcon bgIcon = new ImageIcon("background.jpg");
@@ -31,7 +31,7 @@ public class Login_panel extends login_frame {
         // === Transparent login panel ===
         JPanel login_panel = new JPanel(new GridBagLayout());
         login_panel.setBackground(new Color(200, 200, 200, 180)); // semi-transparent
-        login_panel.setOpaque(true);
+        login_panel.setOpaque(false);
         login_panel.setPreferredSize(new Dimension(400, 300));
 
         // === Add login components ===
@@ -74,6 +74,13 @@ public class Login_panel extends login_frame {
         JButton login_button = new JButton("Login");
         login_panel.add(login_button, gbc);
 
+        gbc.gridy = 5;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        gbc.anchor = GridBagConstraints.CENTER;
+        JButton change_password = new JButton("change password");
+        login_panel.add(change_password, gbc);
+
         // === Add login panel to background (centered) ===
         GridBagConstraints gbcMain = new GridBagConstraints();
         gbcMain.gridx = 0;
@@ -81,9 +88,7 @@ public class Login_panel extends login_frame {
 //        backgroundPanel.add(login_panel, gbcMain);
 
         // === Add to frame ===
-        fr.cards.add(login_panel);
-        fr.fm.add(fr.cards);
-        fr.fm.setVisible(true);
+
 
         // === Login button logic ===
         JFrame frame = fr.fm;  // use your main frame reference
@@ -116,6 +121,26 @@ public class Login_panel extends login_frame {
             }
         });
 
+        login_frame.cards.add(login_panel,"login_page");
+     JPanel CHP;
+        change_password.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ChangePassword change_pass = new ChangePassword();
+                JPanel panel = change_pass.change_pass();
+                login_frame.cards.add(panel, "change_password");
+
+                CardLayout cl = (CardLayout) login_frame.cards.getLayout();
+                cl.show(login_frame.cards, "change_password");
+
+
+
+            }
+        });
+
+
+        fr.fm.add(fr.cards);
+        fr.fm.setVisible(true);
 
 
 //
