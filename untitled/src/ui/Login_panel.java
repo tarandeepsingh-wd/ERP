@@ -68,14 +68,14 @@ public class Login_panel extends login_frame {
         login_panel.add(pass, gbc);
 
         // Button
-        gbc.gridy = 3;
+        gbc.gridy = 6;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
         gbc.anchor = GridBagConstraints.CENTER;
         JButton login_button = new JButton("Login");
         login_panel.add(login_button, gbc);
 
-        gbc.gridy = 5;
+        gbc.gridy = 7;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
         gbc.anchor = GridBagConstraints.CENTER;
@@ -122,7 +122,7 @@ public class Login_panel extends login_frame {
             }
         });
         login_pan=login_panel;
-        cards.add(login_panel, "login_page");
+
 //     JPanel CHP;
         change_password.addActionListener(new ActionListener() {
             @Override
@@ -148,9 +148,26 @@ public class Login_panel extends login_frame {
 //        JPasswordField passField = new JPasswordField(15);
 
         // --- NEW DROPDOWN (ROLE SELECTOR) ---
-//        String[] roles = {"Student", "Instructor", "Admin"};
-//        JComboBox<String> roleBox = new JComboBox<>(roles);
-//        roleBox.setMaximumSize(new Dimension(200, 25)); // control size
+        gbc.gridy = 4;
+        gbc.gridx = 1;
+        gbc.gridwidth = 3;
+        gbc.anchor = GridBagConstraints.CENTER;
+        String[] roles = {"Student", "Instructor", "Admin"};
+        JComboBox<String> roleBox = new JComboBox<>(roles);
+        roleBox.setMaximumSize(new Dimension(200, 25)); // control size
+
+        login_panel.add(roleBox,gbc);
+
+        gbc.gridy = 4;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        gbc.anchor = GridBagConstraints.CENTER;
+        login_panel.add(new JLabel("Role:"),gbc);
+
+
+
+
+        cards.add(login_panel, "login_page");
 //
 //        JButton loginBtn = new JButton("Login");
 //        loginBtn.setAlignmentX(Component.CENTER_ALIGNMENT);

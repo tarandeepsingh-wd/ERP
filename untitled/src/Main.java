@@ -6,13 +6,12 @@ import java.sql.*;
 
 public class Main {
     public static void main(String[] args) throws SQLException {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
+
         System.out.println("Hello and welcome!");
         DATA da = new DATA();
         da.new_func();
-        System.out.println("\nchang");
-//
+        System.out.println("\nchange");
+
         Add ad = new Add("abcd@gm.com", "taran", "student");
         boolean check = ad.added();
 //        Ch_Login chl=new Ch_Login("ab@gm.com","Mannu","student");
