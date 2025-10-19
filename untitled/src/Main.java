@@ -8,8 +8,8 @@ public class Main {
     public static void main(String[] args) throws SQLException {
 
         System.out.println("Hello and welcome!");
-        DATA da = new DATA();
-        da.new_func();
+//        DATA da = new DATA();
+//        da.new_func();
         System.out.println("\nchange");
 
         Add ad = new Add("abcd@gm.com", "taran", "student");
