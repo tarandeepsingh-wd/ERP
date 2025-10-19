@@ -37,6 +37,12 @@ public class login_frame {
         return fm;
     }
 
+    public static void showPanel(String name) {
+        CardLayout cl = (CardLayout) cards.getLayout();
+        cl.show(cards, name);
+        cards.revalidate();
+        cards.repaint();
+    }
     protected  JPanel  screen_manager(){
         return cards;
     }

@@ -6,7 +6,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
 
-public class ChangePassword {
+public class ChangePassword extends login_frame{
     public JPanel change_pass() {
 
         // === Main panel for the Change Password UI ===
@@ -64,13 +64,13 @@ public class ChangePassword {
         ch_pass.add(cp, gbc);
 
 
-//        gbc.gridy=10;
-//        gbc.gridx=0;
-//        gbc.gridwidth=1;
-//        gbc.anchor=GridBagConstraints.PAGE_END;
+        gbc.gridy=10;
+        gbc.gridx=0;
+        gbc.gridwidth=1;
+        gbc.anchor=GridBagConstraints.PAGE_END;
 //        gbc.weighty = 2;
-//        JButton  back= new JButton("back");
-//        ch_pass.add(back,gbc);
+        JButton  back= new JButton("back");
+        ch_pass.add(back,gbc);
 
 
         // === Button Action ===
@@ -99,13 +99,12 @@ public class ChangePassword {
             }
         });
 
-//        back.addActionListener(new ActionListener() {
-//            @Override
-//            public void actionPerformed(ActionEvent e) {
-//                CardLayout cl = (CardLayout) login_frame.cards.getLayout();
-//                cl.show(login_frame.cards, "login_page");
-//            }
-//        });
+        back.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showPanel("login_page");
+            }
+        });
 
         return ch_pass;
     }

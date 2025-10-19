@@ -10,8 +10,9 @@ import authen.*;
 public class Login_panel extends login_frame {
     private JPanel panel1;
     private JTextField Email;
+    private JPanel login_pan;
 
-    public void add_login_panel(){
+    public void add_login_panel() {
         login_frame fr = new login_frame();
         login_frame.giveFrame();  // initializes fm and cards
 
@@ -120,27 +121,23 @@ public class Login_panel extends login_frame {
                 }
             }
         });
-
-        login_frame.cards.add(login_panel,"login_page");
-     JPanel CHP;
+        login_pan=login_panel;
+        cards.add(login_panel, "login_page");
+//     JPanel CHP;
         change_password.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 ChangePassword change_pass = new ChangePassword();
                 JPanel panel = change_pass.change_pass();
-                login_frame.cards.add(panel, "change_password");
-
-                CardLayout cl = (CardLayout) login_frame.cards.getLayout();
-                cl.show(login_frame.cards, "change_password");
-
-
+                cards.add(panel, "change_password");
+                showPanel("change_password");
 
             }
         });
 
 
-        fr.fm.add(fr.cards);
-        fr.fm.setVisible(true);
+        fm.add(fr.cards);
+//        fr.fm.setVisible(true);
 
 
 //
@@ -151,15 +148,15 @@ public class Login_panel extends login_frame {
 //        JPasswordField passField = new JPasswordField(15);
 
         // --- NEW DROPDOWN (ROLE SELECTOR) ---
-        String[] roles = {"Student", "Instructor", "Admin"};
-        JComboBox<String> roleBox = new JComboBox<>(roles);
-        roleBox.setMaximumSize(new Dimension(200, 25)); // control size
-
-        JButton loginBtn = new JButton("Login");
-        loginBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        JButton changePassBtn = new JButton("Change Password");
-        changePassBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+//        String[] roles = {"Student", "Instructor", "Admin"};
+//        JComboBox<String> roleBox = new JComboBox<>(roles);
+//        roleBox.setMaximumSize(new Dimension(200, 25)); // control size
+//
+//        JButton loginBtn = new JButton("Login");
+//        loginBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+//
+//        JButton changePassBtn = new JButton("Change Password");
+//        changePassBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         // Add all components
 //        loginPanel.add(title);
@@ -178,39 +175,43 @@ public class Login_panel extends login_frame {
 //        loginPanel.add(changePassBtn);
 
         // === CHANGE PASSWORD PANEL (for switching demo) ===
-        JPanel changePanel = new JPanel();
-        changePanel.setLayout(new BoxLayout(changePanel, BoxLayout.Y_AXIS));
-        changePanel.setBorder(BorderFactory.createEmptyBorder(20, 50, 20, 50));
-
-        JLabel changeLabel = new JLabel("Change Password");
-        changeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JPasswordField newPass = new JPasswordField(15);
-        JButton saveBtn = new JButton("Save");
-        JButton backBtn = new JButton("Back");
-
-        changePanel.add(changeLabel);
-        changePanel.add(Box.createVerticalStrut(15));
-        changePanel.add(new JLabel("Enter new password:"));
-        changePanel.add(newPass);
-        changePanel.add(Box.createVerticalStrut(15));
-        changePanel.add(saveBtn);
-        changePanel.add(Box.createVerticalStrut(10));
-        changePanel.add(backBtn);
+//        JPanel changePanel = new JPanel();
+//        changePanel.setLayout(new BoxLayout(changePanel, BoxLayout.Y_AXIS));
+//        changePanel.setBorder(BorderFactory.createEmptyBorder(20, 50, 20, 50));
+//
+//        JLabel changeLabel = new JLabel("Change Password");
+//        changeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+//        JPasswordField newPass = new JPasswordField(15);
+//        JButton saveBtn = new JButton("Save");
+//        JButton backBtn = new JButton("Back");
+//
+//        changePanel.add(changeLabel);
+//        changePanel.add(Box.createVerticalStrut(15));
+//        changePanel.add(new JLabel("Enter new password:"));
+//        changePanel.add(newPass);
+//        changePanel.add(Box.createVerticalStrut(15));
+//        changePanel.add(saveBtn);
+//        changePanel.add(Box.createVerticalStrut(10));
+//        changePanel.add(backBtn);
 
         // === Add both to CardLayout ===
-        cards.add(login_panel, "Login");
-        cards.add(changePanel, "Change");
-
-        CardLayout cl = (CardLayout) cards.getLayout();
+//        cards.add(login_panel, "Login");
+//        cards.add(changePanel, "Change");
+//
+//        CardLayout cl = (CardLayout) cards.getLayout();
 
         // Button actions
-        changePassBtn.addActionListener(e -> cl.show(cards, "Change"));
-        backBtn.addActionListener(e -> cl.show(cards, "Login"));
+//        changePassBtn.addActionListener(e -> cl.show(cards, "Change"));
+//        backBtn.addActionListener(e -> cl.show(cards, "Login"));
 //        saveBtn.addActionListener(e -> JOptionPane.showMessageDialog(f, "Password Changed!"));
 
 
         fm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         fr.fm.setLocationRelativeTo(null);
         fm.setVisible(true);
-        }
+    }
+
+    public JPanel getLogin_pan(){
+        return login_pan;
+    }
 }
