@@ -23,10 +23,12 @@ public class DATA extends Erp_connector {
 //        Statement stmt = Erp_connector.connect.createStatement();
 //        stmt.executeUpdate(q1);
 
-        String q1 = "CREATE TABLE lastdate(" +
+        String q1 = "CREATE TABLE date_time(" +
                 "code VARCHAR(10) PRIMARY KEY, " +
                 "add_date DATE NOT NULL, " +
-                "drop_date DATE NOT NULL"+
+                "drop_date DATE NOT NULL," +
+                "add_time TIME NOT NULL,"+
+                "drop_time TIME NOT NULL"+
                 ");";
         Statement stmt = Erp_connector.connect.createStatement();
         stmt.executeUpdate(q1);

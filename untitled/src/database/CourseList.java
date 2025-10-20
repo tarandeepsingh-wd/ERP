@@ -41,7 +41,7 @@ public class CourseList extends Erp_connector {
         }
     }
 
-//    adding course to the students and making sure current_capacity is less than max capacity
+//    adding course to the student and making sure current_capacity is less than max capacity
     public boolean add_student(String code){
         String q1= "SELECT *FROM courselist WHERE code = ?";
         try {
@@ -62,6 +62,25 @@ public class CourseList extends Erp_connector {
         } catch (ClassNotFoundException | SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+//    to check whether a student can drop the course or not!
+    public boolean course_drop_student(String code){
+        String q1="SELECT *FROM courselist WHERE code=?";
+        try {
+            Erp_connector.buildConnection();
+            conn=Erp_connector.connect;
+            PreparedStatement pstmt=conn.prepareStatement(q1);
+            pstmt.setString(1,code);
+            return true;
+        } catch (ClassNotFoundException | SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+
 
     }
+
+
+
 }
