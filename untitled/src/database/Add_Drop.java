@@ -26,19 +26,19 @@ public class Add_Drop extends Erp_connector {
                     if (current_time.isAfter(last_time)) {
                         return false;
                     } else {
-                        String q2 = "SELECT *FROM courselist WHERE code = ?";
+                        String q2 = "SELECT *FROM section WHERE course_code=?";
                         PreparedStatement pstmt2 = conn.prepareStatement(q2);
-                        pstmt2.setString(1, code);
-                        ResultSet rs2 = pstmt2.executeQuery();
+                        pstmt2.setString(1,code);
+                        ResultSet rs2=pstmt2.executeQuery();
                         if (rs2.next()) {
-                            int cu_capa = rs2.getInt(6);
-                            cu_capa = cu_capa - 1;
+                            int cu_capa = rs2.getInt(9);
 
+                            cu_capa=cu_capa-1;
 
-                            String q21 = "UPDATE courselist SET current_capacity=? WHERE code=?";
+                            String q21 = "UPDATE section SET current_capacity=? WHERE course_code=?";
                             PreparedStatement ps = conn.prepareStatement(q21);
                             ps.setInt(1, cu_capa);
-                            ps.setString(2, code);
+                            ps.setString(2,code);
                             ps.executeUpdate();
                             return true;
 

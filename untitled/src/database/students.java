@@ -1,0 +1,66 @@
+package database;
+
+import java.sql.*;
+
+public class students {
+    private Connection conn;
+    private int roll_no;
+    private String email_id;
+    private String program;
+    private int year;
+
+    public students(int roll_no, String email_id, String program, int year) {
+        this.roll_no = roll_no;
+        this.email_id = email_id;
+        this.program = program;
+        this.year = year;
+    }
+
+    public students(){
+    }
+
+    public boolean add_student(){
+        String s1="INSERT INTO students(user_id,roll_no,program,year) VALUES (?,?,?,?);";
+        try {
+            Erp_connector.buildConnection();
+            conn = Erp_connector.connect;
+            PreparedStatement pstmt=conn.prepareStatement(s1);
+            pstmt.setString(1, email_id);
+            pstmt.setInt(2, roll_no);
+            pstmt.setString(3, program);
+            pstmt.setInt(4, year);
+            int rowsInserted = pstmt.executeUpdate();
+            if (rowsInserted > 0) {
+                System.out.println("Student added successfully!");
+                return true;
+            }
+            return false;
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public int getRoll_no(String email_id){
+        String s1="Select *FROM students WHERE user_id=?";
+        try {
+            Erp_connector.buildConnection();
+            conn = Erp_connector.connect;
+            PreparedStatement pstmt=conn.prepareStatement(s1);
+            pstmt.setString(1,email_id);
+            ResultSet rs= pstmt.executeQuery();
+            if(rs.next()) {
+                return rs.getInt("roll_no");
+            }
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return -1;
+    }
+
+
+
+}
