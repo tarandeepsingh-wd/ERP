@@ -1,6 +1,8 @@
 package database;
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Instructor extends Erp_connector{
@@ -115,6 +117,29 @@ public class Instructor extends Erp_connector{
         }
         return sectionsMap;
     }
+
+
+    public List<String> getSection(String instructor_id) {
+        String query = "SELECT section_id FROM sections WHERE instructor_id = ?";
+        List<String> sections = new ArrayList<>();
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, instructor_id); // use setInt if instructor_id is INT
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                sections.add(rs.getString("section_id"));
+            }
+            rs.close();
+            pstmt.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return sections;
+    }
+
+
 }
 
 

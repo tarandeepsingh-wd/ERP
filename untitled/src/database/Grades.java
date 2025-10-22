@@ -59,7 +59,19 @@ public class Grades extends Erp_connector {
     }
 
 
-
+//    public void fetchStudents() {
+//        String section = (String) sectionCombo.getSelectedItem();
+//        String component = (String) componentCombo.getSelectedItem();
+//
+//        // Clear old rows
+//        model.setRowCount(0);
+//
+//        // Simulated DB data (replace with SELECT query)
+//        List<Integer> studentRolls = Arrays.asList(101, 102, 103, 104);
+//        for (int roll : studentRolls) {
+//            model.addRow(new Object[]{roll, section, component, ""});
+//        }
+//    }
 
 
 
