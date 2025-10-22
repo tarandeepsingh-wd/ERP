@@ -6,7 +6,7 @@ import java.util.*;
 public class Sections extends Erp_connector {
 
     //  Add a new section
-    public boolean addSection(String sectionId, String courseId, int instructorId, String dayTime,
+    public boolean addSection(String sectionId, String courseId, String instructorId, String dayTime,
                               String room, int capacity, String semester, int year) {
         String query = "INSERT INTO sections (section_id, course_id, instructor_id, day_time, room, capacity, semester, year) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try {
@@ -15,13 +15,23 @@ public class Sections extends Erp_connector {
             PreparedStatement pstmt = conn.prepareStatement(query);
             pstmt.setString(1, sectionId);
             pstmt.setString(2, courseId);
-            pstmt.setInt(3, instructorId);
+            pstmt.setString(3, instructorId);
             pstmt.setString(4, dayTime);
             pstmt.setString(5, room);
             pstmt.setInt(6, capacity);
             pstmt.setString(7, semester);
             pstmt.setInt(8, year);
             int rows = pstmt.executeUpdate();
+            if(rows>0){
+                String q="INSERT INTO grade_prof(section_id,component,max_marks,weightage) VALUES (?,?,?,?)";
+                pstmt=conn.prepareStatement(q);
+                pstmt.setString(1,sectionId);
+                pstmt.setString(2,"##");
+                pstmt.setInt(3,-1);
+                pstmt.setInt(4,-1);
+                pstmt.executeUpdate();
+                return true;
+            }
             return rows > 0;
         } catch (Exception e) {
             e.printStackTrace();
@@ -98,13 +108,13 @@ public class Sections extends Erp_connector {
         return sections;
     }
 
-    public boolean updateInstructor(String sectionId, int newInstructorId) {
+    public boolean updateInstructor(String sectionId, String newInstructorId) {
         String query = "UPDATE sections SET instructor_id = ? WHERE section_id = ?";
         try {
             Erp_connector.buildConnection();
             Connection conn = Erp_connector.connect;
             PreparedStatement pstmt = conn.prepareStatement(query);
-            pstmt.setInt(1, newInstructorId);
+            pstmt.setString(1, newInstructorId);
             pstmt.setString(2, sectionId);
             int rows = pstmt.executeUpdate();
             return rows > 0;
