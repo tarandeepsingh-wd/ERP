@@ -24,6 +24,7 @@ public class Linking extends Frame{
                 if(ch.equalsIgnoreCase("student")){
 //                    open student jframe
                     Frame fm=new Frame();
+                    fm.set_user_id(email_id);
                     JFrame FM=fm.giveFrame();
                     FM.setVisible(true);
 
