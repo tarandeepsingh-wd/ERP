@@ -7,10 +7,10 @@ public class Ch_Login {
     private String who;
 
 
-    public Ch_Login(String  email,String pass,String who){
+    public Ch_Login(String  email,String pass){
         this.email=email;
         this.pass=pass;
-        this.who=who;
+//        this.who=who;
     }
 
     public Ch_Login(){
@@ -41,11 +41,11 @@ public class Ch_Login {
     public  boolean chl() throws SQLException {
         try {
             Password_Encryption enc=new Password_Encryption();
-            String q1 = "SELECT * FROM login WHERE who=? AND email_id=?";
+            String q1 = "SELECT * FROM login WHERE email_id=?";
             Connection conect=Conector.getConnection();
             PreparedStatement pstmt = conect.prepareStatement(q1);
-            pstmt.setString(1, this.who);
-            pstmt.setString(2, this.email);
+//            pstmt.setString(1, this.who);
+            pstmt.setString(1, this.email);
 
             ResultSet rs = pstmt.executeQuery();
             if(rs.next()){

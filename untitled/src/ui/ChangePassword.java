@@ -82,7 +82,7 @@ public class ChangePassword extends login_frame{
                 String new_password = new String(new_pass.getPassword());
 
                 // call your Change_Pass logic
-                Change_Pass chp = new Change_Pass(eml, new_password);
+                Change_Pass chp = new Change_Pass(eml, new_password,password);
                 boolean ch = false;
                 try {
                     ch = chp.ch_pass();

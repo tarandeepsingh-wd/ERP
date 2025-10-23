@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 import java.sql.SQLException;
 
 import authen.*;
+import service.*;
 
 public class Login_panel extends login_frame {
     private JPanel panel1;
@@ -99,7 +100,7 @@ public class Login_panel extends login_frame {
                 String email_check = email.getText().trim();
                 String pass_check = new String(pass.getPassword());
 
-                Ch_Login chl = new Ch_Login(email_check, pass_check, "student");
+                Ch_Login chl = new Ch_Login(email_check, pass_check);
 
                 if (email_check.isEmpty() || pass_check.isEmpty()) {
                     JOptionPane.showMessageDialog(frame, "Please enter both email and password.");
@@ -108,10 +109,14 @@ public class Login_panel extends login_frame {
                         if (chl.chl()) {
                             JOptionPane.showMessageDialog(frame, "Login successful!");
                             // Example: switch panel after login success
-                            fr.cards.removeAll();
-                            fr.cards.add(new JLabel("Welcome, " + email_check + "!", SwingConstants.CENTER));
-                            fr.cards.revalidate();
-                            fr.cards.repaint();
+                            Linking linkin=new Linking();
+                            linkin.link(email_check);
+
+//                            fr.cards.removeAll();
+//                            fr.cards.add(new JLabel("Welcome, " + email_check + "!", SwingConstants.CENTER));
+//                            fr.cards.revalidate();
+//                            fr.cards.repaint();
+                            frame.dispose();
                         } else {
                             JOptionPane.showMessageDialog(frame, "Invalid email or password.");
                         }

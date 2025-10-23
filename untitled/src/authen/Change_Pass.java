@@ -9,15 +9,18 @@ public class Change_Pass {
     private String new_pass;
     private String email_id;
     //   private String who;
-    public Change_Pass(String email_id,String new_pass){
+    private String pre_pass;
+
+    public Change_Pass(String email_id,String new_pass, String pre_pass){
         this.new_pass=new_pass;
         this.email_id=email_id;
 //        this.who=who;
+        this.pre_pass=pre_pass;
     }
     public boolean ch_pass() throws SQLException {
         try{
-            Ch_Login chl=new Ch_Login();
-            if(chl.email_exist(this.email_id)) {
+            Ch_Login chl=new Ch_Login(this.email_id,this.pre_pass);
+            if(chl.chl()) {
                 Password_Encryption enc=new Password_Encryption();
                 this.new_pass= enc.hash_pass(this.new_pass);
                 Connection conect=Conector.getConnection();

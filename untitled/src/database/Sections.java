@@ -39,7 +39,7 @@ public class Sections extends Erp_connector {
         }
     }
 
-    //  Delete a section
+    //  Delete a section.... also remove from drade_stud and grade_prof
     public boolean deleteSection(String sectionId) {
         String query = "DELETE FROM sections WHERE section_id = ?";
         try {
@@ -56,7 +56,7 @@ public class Sections extends Erp_connector {
     }
 
     //  Get details of a section..... object because there is mix of int and string
-    public Map<String, Object> getSection(String sectionId) {
+    public Map<String, Object> getSectionDetail(String sectionId) {
         String query = "SELECT * FROM sections WHERE section_id = ?";
         Map<String, Object> section = new HashMap<>();
         try {
@@ -107,6 +107,28 @@ public class Sections extends Erp_connector {
         }
         return sections;
     }
+
+    public Set<String> getSectionBasedOnCourse(String course_code){
+        Set<String> sections=new HashSet<>();
+        String q1="SELECT *FROM sections WHERE course_id=? ";
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            PreparedStatement pstmt=conn.prepareStatement(q1);
+            pstmt.setString(1,course_code);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                    sections.add(rs.getString("section_id"));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return sections;
+    }
+
+
+
 
     public boolean updateInstructor(String sectionId, String newInstructorId) {
         String query = "UPDATE sections SET instructor_id = ? WHERE section_id = ?";

@@ -1,5 +1,6 @@
 import database.*;
 import authen.*;
+import studentUI.Frame;
 import ui.Login_panel;
 
 import java.sql.*;
@@ -38,6 +39,8 @@ public class Main {
 //        System.out.println("Match: " + correct);
         Login_panel lp=new Login_panel();
         lp.add_login_panel();
+
+
 
     }
 

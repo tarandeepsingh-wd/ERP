@@ -6,7 +6,6 @@ public class CourseList extends Erp_connector {
     private Connection conn;
 
 
-//    check if the course code already exist or not
     public boolean check(String code){
         String q1= "SELECT *FROM courselist WHERE code = ?";
         try {
@@ -63,8 +62,9 @@ public class CourseList extends Erp_connector {
         }
     }
 
-
-
+//    public List<String> all_course(){
+//
+//    }
 
     }
 
