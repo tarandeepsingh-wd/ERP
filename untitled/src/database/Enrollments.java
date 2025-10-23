@@ -81,7 +81,7 @@ public class Enrollments extends Erp_connector {
     }
 
 
-//    BASED ON THIS WE WILL THEN FETCH THE COURSE ID FROM SECTION DAO AND THEN FROM THAT WE WILL FETCH COURSE DETAIL
+//    BASED ON THIS WE WILL THEN FETCH THE COURSE ID FROM SECTION DAO AND THEN FROM THAT WE WILL FETCH COURSE DETAIL... also helpful to show grades
     public List<String> getStudentEnrollments(int studentId) {
         List<String> courses = new ArrayList<>();
         String query = "SELECT section_id FROM enrollments WHERE student_id = ?";
