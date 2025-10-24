@@ -153,21 +153,21 @@ public class Login_panel extends login_frame {
 //        JPasswordField passField = new JPasswordField(15);
 
         // --- NEW DROPDOWN (ROLE SELECTOR) ---
-        gbc.gridy = 4;
-        gbc.gridx = 1;
-        gbc.gridwidth = 3;
-        gbc.anchor = GridBagConstraints.CENTER;
-        String[] roles = {"Student", "Instructor", "Admin"};
-        JComboBox<String> roleBox = new JComboBox<>(roles);
-        roleBox.setMaximumSize(new Dimension(200, 25)); // control size
-
-        login_panel.add(roleBox,gbc);
-
-        gbc.gridy = 4;
-        gbc.gridx = 0;
-        gbc.gridwidth = 2;
-        gbc.anchor = GridBagConstraints.CENTER;
-        login_panel.add(new JLabel("Role:"),gbc);
+//        gbc.gridy = 4;
+//        gbc.gridx = 1;
+//        gbc.gridwidth = 3;
+//        gbc.anchor = GridBagConstraints.CENTER;
+//        String[] roles = {"Student", "Instructor", "Admin"};
+//        JComboBox<String> roleBox = new JComboBox<>(roles);
+//        roleBox.setMaximumSize(new Dimension(200, 25)); // control size
+//
+//        login_panel.add(roleBox,gbc);
+//
+//        gbc.gridy = 4;
+//        gbc.gridx = 0;
+//        gbc.gridwidth = 2;
+//        gbc.anchor = GridBagConstraints.CENTER;
+//        login_panel.add(new JLabel("Role:"),gbc);
 
 
 

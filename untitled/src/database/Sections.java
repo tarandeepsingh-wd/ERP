@@ -5,6 +5,12 @@ import java.util.*;
 
 public class Sections extends Erp_connector {
 
+
+//    when you delete a section... make sure to remove it from enrollments,grade_prof,grade_stud
+
+
+
+
     //  Add a new section
     public boolean addSection(String sectionId, String courseId, String instructorId, String dayTime,
                               String room, int capacity, String semester, int year) {

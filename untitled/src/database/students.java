@@ -61,6 +61,26 @@ public class students {
         return -1;
     }
 
+    public int gettotalstudents() throws ClassNotFoundException {
+        String q1="Select *from students";
+        try {
+            Erp_connector.buildConnection();
+            conn=Erp_connector.connect;
+            Statement stmt=conn.createStatement();
+            ResultSet rs=stmt.executeQuery(q1);
+            int count=0;
+            while(rs.next()){
+                count=count+1;
+            }
+            stmt.close();
+            return count;
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
 
 }

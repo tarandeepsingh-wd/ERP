@@ -2,7 +2,7 @@ import database.*;
 import authen.*;
 import studentUI.Frame;
 import ui.Login_panel;
-
+import database.*;
 import java.sql.*;
 
 public class Main {
@@ -13,7 +13,11 @@ public class Main {
 //        da.new_func();
         System.out.println("\nchange");
 
-        Add ad = new Add("abcd@gm.com", "taran", "student");
+        Add ad = new Add("adminn@gm.com", "taran", "admin");
+        students std=new students(101,"abcd@gm.com","CSAM",2024);
+        std.add_student();
+//        Admin admi=new Admin("adminn@gm.com","taran");
+//        admi.add_admin();
         boolean check = ad.added();
 //        Ch_Login chl=new Ch_Login("ab@gm.com","Mannu","student");
 //        boolean ch=chl.chl();

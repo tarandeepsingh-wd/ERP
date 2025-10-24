@@ -24,16 +24,22 @@ public class DATA extends Erp_connector {
 //        Statement stmt = Erp_connector.connect.createStatement();
 //        stmt.executeUpdate(q1);
 
-        String q1 = "CREATE TABLE grade_stud(" +
-                "section_id  VARCHAR(50), " +
-                "roll_no  INT NOT NULL, " +
-                "component VARCHAR(100) NOT NULL, " +
-                "marks INT NOT NULL, " +
-                "max_marks INT NOT NULL, " +
-                "weightage INT NOT NULL, " +
-                "PRIMARY KEY (section_id, component)"+
-                ");";
+//        String q1 = "CREATE TABLE grade_stud(" +
+//                "section_id  VARCHAR(50), " +
+//                "roll_no  INT NOT NULL, " +
+//                "component VARCHAR(100) NOT NULL, " +
+//                "marks INT NOT NULL, " +
+//                "max_marks INT NOT NULL, " +
+//                "weightage INT NOT NULL, " +
+//                "PRIMARY KEY (section_id, component)"+
+//                ");";
 
+
+        String q1 = "CREATE TABLE admin(" +
+                "user_id  VARCHAR(100) , " +
+                "name VARCHAR(100), " +
+                "PRIMARY KEY (user_id, name)"+
+                ");";
 
 
 

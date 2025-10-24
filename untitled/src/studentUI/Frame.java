@@ -11,8 +11,8 @@ public class Frame {
         user_id=id;
     }
 
-    protected static JFrame giveFrame() {
-        fm = new JFrame("Student Dashboard");
+    public static JFrame giveFrame() {
+        fm = new JFrame(user_id);
         cards = new JPanel(new CardLayout());
         fm.setSize(700, 450);
         fm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

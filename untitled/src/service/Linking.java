@@ -3,13 +3,13 @@ import authen.*;
 import database.*;
 import studentUI.*;
 //import instructorUI.*;
-//import adminUI.*;
+import adminUI.*;
 import javax.swing.*;
 import java.sql.*;
 
 import java.sql.Connection;
 
-public class Linking extends Frame{
+public class Linking {
 
     public void link(String email_id){
         Connection conect=Conector.getConnection();
@@ -32,8 +32,11 @@ public class Linking extends Frame{
                 if(ch=="instructor"){
 //                    open insytructor jframe
                 }
-                if(ch=="admin"){
-//                    open admin j frame;
+                if(ch.equalsIgnoreCase("admin")){
+                    Aframe af=new Aframe();
+                    af.set_user_id(email_id);
+                    JFrame fm=af.giveFrame();
+                    fm.setVisible(true);
                 }
             }
         }catch(Exception e){
