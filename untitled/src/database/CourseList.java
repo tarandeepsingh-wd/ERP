@@ -2,6 +2,8 @@ package database;
 
 import javax.swing.*;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CourseList extends Erp_connector {
     private Connection conn;
@@ -76,9 +78,25 @@ public CourseList(){
         }
     }
 
-//    public List<String> all_course(){
-//
-//    }
+    public List<String> all_course() {
+        List<String> courses = new ArrayList<>();
+        String q1= "SELECT code FROM courselist";
+
+        try {
+                Erp_connector.buildConnection();
+                conn=Erp_connector.connect;
+                PreparedStatement ps=conn.prepareStatement(q1);
+             ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                courses.add(rs.getString("code"));
+            }
+
+        }catch (ClassNotFoundException | SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return courses;
+    }
 
 
         public int gettotalcourse() throws ClassNotFoundException {

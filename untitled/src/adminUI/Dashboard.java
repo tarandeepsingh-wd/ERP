@@ -30,7 +30,7 @@ public class Dashboard extends Aframe{
                 {"Total Students", students_total},
                 {"Total Courses", cl},
                 {"Total Sections", secs},
-                {"Total Instructor", 0},
+                {"Total Instructor", ins},
                 {"Maintenance Mode", on}
         };
 

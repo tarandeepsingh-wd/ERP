@@ -26,6 +26,13 @@ public class Aframe {
 //        cards.add(new JLabel("Welcome, " + user_id, SwingConstants.CENTER), "home");\
         try {
             Dashboard.addDashboardPanel();
+            Add_option.add();
+            Add_Stud.addStudentPanel();
+            Add_Admin.addAdminPanel();
+            Add_Inst.addInstPanel();
+            Acad_option.add();
+            Add_course.add();
+            Add_Section.add();
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
@@ -65,10 +72,10 @@ public class Aframe {
         leftPanel.setBackground(new Color(230, 230, 230)); // Light grey
 
         JButton btnDashboard = new JButton("Dashboard");
-        JButton btnAddCourse = new JButton("Add Course");
-        JButton btnAddUser = new JButton("Add User");
+        JButton btnAddCourse = new JButton(" Academic Mgmt");
+        JButton btnAddUser = new JButton("User Management");
         JButton btnMaintenance = new JButton("Maintenance");
-        JButton btnViewStudents = new JButton("View Students");
+        JButton btnViewStudents = new JButton("View Users");
         JButton btnLogout = new JButton("Logout");
 
 
@@ -114,14 +121,25 @@ public class Aframe {
         // Bottom padding
         leftPanel.add(Box.createVerticalStrut(20));
 
-        btnDashboard.addActionListener(e->showPanel("dashboard"));
+        btnDashboard.addActionListener(e->
+                {
+                    try {
+                        Dashboard.addDashboardPanel();
+                        showPanel("dashboard");
+                    } catch (ClassNotFoundException ex) {
+                        ex.printStackTrace();
+                    }
+                }
+                );
+                btnAddUser.addActionListener(e->showPanel("add_option"));
+                btnAddCourse.addActionListener(e->showPanel("acad_option"));
 
 //        cards.add(leftPanel, BorderLayout.WEST);
         fm.add(cards,BorderLayout.CENTER);
         fm.add(leftPanel,BorderLayout.WEST);
 
 //        btnDashboard.addActionListener(e->showPanel("dashboard"));
-//        btnAddCourse.addActionListener(new MenuAction("AddCourse"));
+
 //        btnAddUser.addActionListener(new MenuAction("AddUser"));
 //        btnMaintenance.addActionListener(new MenuAction("Maintenance"));
 //        btnViewStudents.addActionListener(new MenuAction("ViewStudents"));

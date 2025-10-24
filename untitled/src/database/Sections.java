@@ -10,12 +10,14 @@ public class Sections extends Erp_connector {
 //    when you delete a section... make sure to remove it from enrollments,grade_prof,grade_stud
 
 
+public Sections(){
 
+}
 
     //  Add a new section
     public boolean addSection(String sectionId, String courseId, String instructorId, String dayTime,
                               String room, int capacity, String semester, int year) {
-        String query = "INSERT INTO sections (section_id, course_id, instructor_id, day_time, room, capacity, semester, year) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        String query = "INSERT INTO sections (section_id, course_id, instructor_id, day_time, room, capacity, semester, year,current_capacity) VALUES (?, ?, ?, ?, ?, ?, ?, ?,?)";
         try {
             Erp_connector.buildConnection();
             Connection conn = Erp_connector.connect;
@@ -28,6 +30,7 @@ public class Sections extends Erp_connector {
             pstmt.setInt(6, capacity);
             pstmt.setString(7, semester);
             pstmt.setInt(8, year);
+            pstmt.setInt(9,0);
             int rows = pstmt.executeUpdate();
             if(rows>0){
                 String q="INSERT INTO grade_prof(section_id,component,max_marks,weightage) VALUES (?,?,?,?)";

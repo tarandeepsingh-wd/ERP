@@ -72,33 +72,28 @@ public class Instructor extends Erp_connector{
         }
     }
 
-//    // Get all instructors
-//    public List<instructor> getAllInstructors() {
-//        List<instructor> list = new ArrayList<>();
-//        String q = "SELECT * FROM instructors";
-//        try (PreparedStatement pstmt = conn.prepareStatement(q)) {
-//            ResultSet rs = pstmt.executeQuery();
-//            while (rs.next()) {
-//                list.add(new instructor(
-//                        rs.getInt("instructor_id"),
-//                        rs.getString("user_id"),
-//                        rs.getString("name"),
-//                        rs.getString("department"),
-//                        rs.getString("designation"),
-//                        rs.getString("email"),
-//                        rs.getString("phone"),
-//                        rs.getString("office_room"),
-//                        rs.getDate("joining_date").toLocalDate(),
-//                        rs.getString("status")
-//                ));
-//            }
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//        }
-//        return list;
-//    }
+    // Get all instructors
+    public List<String> getAllInstructors() {
+        List<String> list = new ArrayList<>();
+        String q = "SELECT * FROM instructor";
+        try {
+            Erp_connector.buildConnection();
+            this.conn = Erp_connector.connect;
+            PreparedStatement pstmt = conn.prepareStatement(q);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                list.add(rs.getString("instructor_id"));
+            }
 
-    //  Get all sections taught by this instructor (joining with sections table)
+        return list;
+    } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+        //  Get all sections taught by this instructor (joining with sections table)
     public Map<String,Map<String, Object>> getSectionsByInstructor(String instructor_id) {
         Map<String, Map<String, Object>> sectionsMap = new HashMap<>();
         String query = "SELECT * FROM sections WHERE instructor_id = ?";

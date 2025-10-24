@@ -1,6 +1,7 @@
 package database;
 import authen.*;
 
+import javax.swing.*;
 import java.sql.SQLException;
 
 public class Add_users {
@@ -11,6 +12,12 @@ public class Add_users {
         if(ad.added() && std.add_student()){
             return true;
         }
+        else{
+            JOptionPane.showMessageDialog(null,
+                    "Student id already exists!",
+                    "Duplicate ID",
+                    JOptionPane.ERROR_MESSAGE);
+        }
         return false;
     }
 
@@ -20,6 +27,12 @@ public class Add_users {
         if(ad.added() && ins.addInstructor()){
             return true;
         }
+        else{
+            JOptionPane.showMessageDialog(null,
+                    "Instructor id already exists!",
+                    "Duplicate ID",
+                    JOptionPane.ERROR_MESSAGE);
+        }
         return false;
     }
 
@@ -28,6 +41,12 @@ public class Add_users {
         Admin admi=new Admin(email_id,name);
         if(ad.added() && admi.add_admin()){
             return true;
+        }
+        else{
+            JOptionPane.showMessageDialog(null,
+                    "Admin id already exists!",
+                    "Duplicate ID",
+                    JOptionPane.ERROR_MESSAGE);
         }
         return false;
     }
