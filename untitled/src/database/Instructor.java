@@ -1,4 +1,5 @@
 package database;
+import javax.swing.*;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,7 +26,7 @@ public class Instructor extends Erp_connector{
     }
 
     public boolean addInstructor() {
-        String q = "INSERT INTO instructors(instructor_id, name, department, designation) VALUES (?,?,?,?)";
+        String q = "INSERT INTO instructor(instructor_id, name, department, designation) VALUES (?,?,?,?)";
         try{
             Erp_connector.buildConnection();
             this.conn = Erp_connector.connect;
@@ -36,11 +37,18 @@ public class Instructor extends Erp_connector{
             pstmt.setString(4, this.designation);
             int rows = pstmt.executeUpdate();
             return rows > 0;
-        } catch (SQLException e) {
-            e.printStackTrace();
+        } catch (SQLIntegrityConstraintViolationException e) {
+            JOptionPane.showMessageDialog(null,
+                    "INstructor ID already exists!",
+                    "Duplicate  id",
+                    JOptionPane.ERROR_MESSAGE);
             return false;
-        } catch (ClassNotFoundException e) {
-            throw new RuntimeException(e);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                    "Error: " + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return false;
 
         }
     }
@@ -48,7 +56,7 @@ public class Instructor extends Erp_connector{
 
     //  Delete instructor
     public boolean deleteInstructor(int instructor_id) {
-        String q = "DELETE FROM instructors WHERE instructor_id=?";
+        String q = "DELETE FROM instructor WHERE instructor_id=?";
         try{
             Erp_connector.buildConnection();
             this.conn = Erp_connector.connect;
@@ -138,6 +146,27 @@ public class Instructor extends Erp_connector{
         }
         return sections;
     }
+
+    public int gettotalins() throws ClassNotFoundException {
+        String q1="Select *from instructor";
+        try {
+            Erp_connector.buildConnection();
+            Connection conn1=Erp_connector.connect;
+            Statement stmt=conn1.createStatement();
+            ResultSet rs=stmt.executeQuery(q1);
+            int count=0;
+            while(rs.next()){
+                count=count+1;
+            }
+            stmt.close();
+            return count;
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
 
 }

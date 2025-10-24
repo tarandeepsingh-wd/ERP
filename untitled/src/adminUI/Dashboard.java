@@ -10,12 +10,28 @@ public class Dashboard extends Aframe{
         // Table columns and data
         String[] columns = {"Metric", "Value"};
         students std=new students();
+        CourseList cls=new CourseList();
+        Sections sec=new Sections();
+        int secs=sec.gettotalsec();
+        int cl=cls.gettotalcourse();
         int students_total=std.gettotalstudents();
+
+        Setting STG=new Setting();
+        int on=0;
+        if(STG.isMaintenanceOn()){
+            on=1;
+        }
+
+        Instructor inst=new Instructor();
+        int ins=inst.gettotalins();
+
+
         Object[][] data = {
                 {"Total Students", students_total},
-                {"Total Courses", 5},
-                {"Total Instructors", 5},
-                {"Maintenance Mode", "ON"}
+                {"Total Courses", cl},
+                {"Total Sections", secs},
+                {"Total Instructor", 0},
+                {"Maintenance Mode", on}
         };
 
         JTable table = new JTable(data, columns);

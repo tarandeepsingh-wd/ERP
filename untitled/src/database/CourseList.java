@@ -1,11 +1,14 @@
 package database;
 
+import javax.swing.*;
 import java.sql.*;
 
 public class CourseList extends Erp_connector {
     private Connection conn;
 
+public CourseList(){
 
+}
     public boolean check(String code){
         String q1= "SELECT *FROM courselist WHERE code = ?";
         try {
@@ -34,8 +37,19 @@ public class CourseList extends Erp_connector {
             pstmt.setInt(3,credits);
             pstmt.executeUpdate();
             return true;
-        } catch (ClassNotFoundException | SQLException e) {
-            throw new RuntimeException(e);
+        } catch (SQLIntegrityConstraintViolationException e) {
+            JOptionPane.showMessageDialog(null,
+                    "course ID already exists!",
+                    "Duplicate id",
+                    JOptionPane.ERROR_MESSAGE);
+            return false;
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                    "Error: " + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return false;
+
         }
     }
 
@@ -65,6 +79,27 @@ public class CourseList extends Erp_connector {
 //    public List<String> all_course(){
 //
 //    }
+
+
+        public int gettotalcourse() throws ClassNotFoundException {
+        String q1="Select *from courselist";
+        try {
+            Erp_connector.buildConnection();
+            conn=Erp_connector.connect;
+            Statement stmt=conn.createStatement();
+            ResultSet rs=stmt.executeQuery(q1);
+            int count=0;
+            while(rs.next()){
+                count=count+1;
+            }
+            stmt.close();
+            return count;
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     }
 

@@ -1,5 +1,6 @@
 package database;
 
+import javax.swing.*;
 import java.sql.*;
 import java.util.*;
 
@@ -39,9 +40,19 @@ public class Sections extends Erp_connector {
                 return true;
             }
             return rows > 0;
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLIntegrityConstraintViolationException e) {
+            JOptionPane.showMessageDialog(null,
+                    "Section ID already exists!",
+                    "Duplicate Section",
+                    JOptionPane.ERROR_MESSAGE);
             return false;
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,
+                    "Error: " + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return false;
+
         }
     }
 
@@ -254,7 +265,25 @@ public class Sections extends Erp_connector {
         }
     }
 
-
+    public int gettotalsec() throws ClassNotFoundException {
+        String q1="Select *from sections";
+        try {
+            Erp_connector.buildConnection();
+           Connection conn=Erp_connector.connect;
+            Statement stmt=conn.createStatement();
+            ResultSet rs=stmt.executeQuery(q1);
+            int count=0;
+            while(rs.next()){
+                count=count+1;
+            }
+            stmt.close();
+            return count;
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 
 
