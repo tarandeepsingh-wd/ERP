@@ -59,7 +59,7 @@ public Sections(){
         }
     }
 
-    //  Delete a section.... also remove from drade_stud and grade_prof
+    //  Delete a section.... also remove from grade_stud and grade_prof
     public boolean deleteSection(String sectionId) {
         String query = "DELETE FROM sections WHERE section_id = ?";
         try {
@@ -88,7 +88,7 @@ public Sections(){
             if (rs.next()) {
                 section.put("section_id", rs.getString("section_id"));
                 section.put("course_id", rs.getString("course_id"));
-                section.put("instructor_id", rs.getInt("instructor_id"));
+                section.put("instructor_id", rs.getString("instructor_id"));
                 section.put("day_time", rs.getString("day_time"));
                 section.put("room", rs.getString("room"));
                 section.put("capacity", rs.getInt("capacity"));
@@ -114,7 +114,7 @@ public Sections(){
                 Map<String, Object> section = new HashMap<>();
                 section.put("section_id", rs.getString("section_id"));
                 section.put("course_id", rs.getString("course_id"));
-                section.put("instructor_id", rs.getInt("instructor_id"));
+                section.put("instructor_id", rs.getString("instructor_id"));
                 section.put("day_time", rs.getString("day_time"));
                 section.put("room", rs.getString("room"));
                 section.put("capacity", rs.getInt("capacity"));
@@ -152,6 +152,8 @@ public Sections(){
 
     public boolean updateInstructor(String sectionId, String newInstructorId) {
         String query = "UPDATE sections SET instructor_id = ? WHERE section_id = ?";
+        Instructor ins=new Instructor();
+        if(ins.check_instructor(newInstructorId)){
         try {
             Erp_connector.buildConnection();
             Connection conn = Erp_connector.connect;
@@ -164,6 +166,8 @@ public Sections(){
             e.printStackTrace();
             return false;
         }
+        }
+        return false;
     }
 
     // Update Room
@@ -286,6 +290,14 @@ public Sections(){
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public boolean updateSection(String section_id,String instructor_id,String day_time,String room,int capacity,String sem,int year){
+    boolean ch=false;
+    if(updateCapacity(section_id,capacity) && updateInstructor(section_id,instructor_id) && updateRoom(section_id,room) && updateSemester(section_id,sem) && updateDayTime(section_id,day_time) && updateYear(section_id,year)){
+        return true;
+    }
+    return false;
     }
 
 

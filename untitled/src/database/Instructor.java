@@ -54,6 +54,33 @@ public class Instructor extends Erp_connector{
     }
 
 
+    public boolean check_instructor(String ins_id){
+        String q = "SELECT * FROM instructor where instructor_id=?";
+        try{
+            Erp_connector.buildConnection();
+            this.conn = Erp_connector.connect;
+            PreparedStatement pstmt = conn.prepareStatement(q);
+            pstmt.setString(1, ins_id);
+            ResultSet rs= pstmt.executeQuery();
+            if(rs.next()){
+                return true;
+            }
+            else{
+                JOptionPane.showMessageDialog(null,
+                        "Instructor ID  not found",
+                        "wrong  id",
+                        JOptionPane.ERROR_MESSAGE);
+                return false;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
     //  Delete instructor
     public boolean deleteInstructor(int instructor_id) {
         String q = "DELETE FROM instructor WHERE instructor_id=?";

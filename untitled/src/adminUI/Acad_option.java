@@ -45,7 +45,10 @@ public class Acad_option extends Aframe{
                 Add_Section.add();
                 showPanel("addsection");
             });
-//            add_change.addActionListener(e -> Aframe.showPanel("addAdmin"));
+            add_change.addActionListener(e -> {
+                Edit.edit();
+                showPanel("edit");
+            });
 
             // Add to cards layout
             cards.add(adder, "acad_option");

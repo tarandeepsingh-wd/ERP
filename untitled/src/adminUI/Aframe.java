@@ -33,6 +33,8 @@ public class Aframe {
             Acad_option.add();
             Add_course.add();
             Add_Section.add();
+            Edit.edit();
+            Maintenance_mode.MM();
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
@@ -133,7 +135,10 @@ public class Aframe {
                 );
                 btnAddUser.addActionListener(e->showPanel("add_option"));
                 btnAddCourse.addActionListener(e->showPanel("acad_option"));
-
+                btnMaintenance.addActionListener(e->{
+                    Maintenance_mode.MM();
+                    showPanel("maintenancemode");
+                });
 //        cards.add(leftPanel, BorderLayout.WEST);
         fm.add(cards,BorderLayout.CENTER);
         fm.add(leftPanel,BorderLayout.WEST);

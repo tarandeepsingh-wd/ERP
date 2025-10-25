@@ -32,7 +32,7 @@ public class Setting extends Erp_connector {
     }
 
     // Private helper
-    private boolean setMaintenance(int status) {
+    public boolean setMaintenance(int status) {
         try {
             Erp_connector.buildConnection();
             conn = Erp_connector.connect;

@@ -116,7 +116,7 @@ public class Add_Section extends Aframe {
             }
         });
 
-        btnBack.addActionListener(e -> showPanel("home"));
+        btnBack.addActionListener(e -> showPanel("acad_option"));
 
         cards.add(panel, "addsection");
     }
