@@ -1,5 +1,7 @@
 package adminUI;
 
+import ui.Login_panel;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -35,6 +37,7 @@ public class Aframe {
             Add_Section.add();
             Edit.edit();
             Maintenance_mode.MM();
+            Profile.profile();
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
@@ -54,6 +57,7 @@ public class Aframe {
         cards.revalidate();
         cards.repaint();
     }
+
     private static void addHomePanel() {
         JPanel homePanel = new JPanel();
         homePanel.setLayout(new BorderLayout());
@@ -67,81 +71,81 @@ public class Aframe {
     }
 
 
-    public static void  leftPanel(){
-    JPanel leftPanel = new JPanel();
-        leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
-        leftPanel.setPreferredSize(new Dimension(175, 450));
-        leftPanel.setBackground(new Color(230, 230, 230)); // Light grey
+    public static void leftPanel() {
+        // Load background image
+        ImageIcon icon = new ImageIcon("back.jpg"); // replace with your path
+        Image bgImage = icon.getImage();
 
+        // Background panel
+        JPanel backgroundPanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                g.drawImage(bgImage, 0, 0, getWidth(), getHeight(), this);
+            }
+        };
+        backgroundPanel.setLayout(new GridBagLayout()); // To center overlay panel
+        backgroundPanel.setPreferredSize(new Dimension(250, 450));
+
+        // Transparent overlay panel for buttons
+        JPanel overlayPanel = new JPanel();
+        overlayPanel.setLayout(new BoxLayout(overlayPanel, BoxLayout.Y_AXIS));
+        overlayPanel.setOpaque(true);
+        overlayPanel.setBackground(new Color(255, 255, 255, 100)); // white with light transparency
+        overlayPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); // padding
+        overlayPanel.setMaximumSize(new Dimension(220, Integer.MAX_VALUE)); // width slightly smaller than background
+
+
+        // Create buttons
         JButton btnDashboard = new JButton("Dashboard");
-        JButton btnAddCourse = new JButton(" Academic Mgmt");
+        JButton btnAddCourse = new JButton("Academic Mgmt");
         JButton btnAddUser = new JButton("User Management");
         JButton btnMaintenance = new JButton("Maintenance");
-        JButton btnViewStudents = new JButton("View Users");
+        JButton btnViewStudents = new JButton("Profile");
         JButton btnLogout = new JButton("Logout");
 
+        JButton[] buttons = {btnViewStudents, btnDashboard, btnAddCourse, btnAddUser, btnMaintenance, btnLogout};
+        for (JButton btn : buttons) {
+            btn.setAlignmentX(Component.CENTER_ALIGNMENT);
+            btn.setMaximumSize(new Dimension(150, 30)); // fixed size for consistency
+            overlayPanel.add(btn);
+            overlayPanel.add(Box.createVerticalStrut(20)); // spacing between buttons
+        }
 
+        // Flexible space before logout
+        overlayPanel.add(Box.createVerticalGlue());
+        overlayPanel.add(btnLogout);
 
-        btnDashboard.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnDashboard.setPreferredSize(new Dimension(25,22));
-        btnAddCourse.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnAddCourse.setPreferredSize(new Dimension(25,22));
-        btnAddUser.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnAddUser.setSize(new Dimension(25,22));
-        btnMaintenance.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnMaintenance.setPreferredSize(new Dimension(25,22));
-        btnViewStudents.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnViewStudents.setPreferredSize(new Dimension(25,22));
-        btnLogout.setAlignmentX(Component.CENTER_ALIGNMENT);
-        // Top padding
-        leftPanel.add(Box.createVerticalStrut(20));
+        // Add overlay to background panel
+        backgroundPanel.add(overlayPanel);
 
-        // Navigation section starts
-        leftPanel.add(btnDashboard);
-        leftPanel.add(Box.createVerticalStrut(35));
-        leftPanel.add(btnAddCourse);
-        leftPanel.add(Box.createVerticalStrut(35));
-        leftPanel.add(btnAddUser);
-        leftPanel.add(Box.createVerticalStrut(35));
-        leftPanel.add(btnMaintenance);
-        leftPanel.add(Box.createVerticalStrut(35));
-        leftPanel.add(btnViewStudents);
+        // Add background panel to frame
+        fm.add(backgroundPanel, BorderLayout.WEST);
+        fm.add(cards, BorderLayout.CENTER);
 
+        // Example action listeners
+        btnDashboard.addActionListener(e -> {
+            try {
+                Dashboard.addDashboardPanel();
+                showPanel("dashboard");
+            } catch (ClassNotFoundException ex) {
+                ex.printStackTrace();
+            }
+        });
+        btnAddUser.addActionListener(e -> showPanel("add_option"));
+        btnAddCourse.addActionListener(e -> showPanel("acad_option"));
+        btnMaintenance.addActionListener(e -> {
+            Maintenance_mode.MM();
+            showPanel("maintenancemode");
+        });
+                btnViewStudents.addActionListener(e->showPanel("profile"));
+        btnLogout.addActionListener(e->{
+            fm.dispose();
+            Login_panel lp=new Login_panel();
+            lp.add_login_panel();
 
-//        Dashboard dashh=new Dashboard();
-//        JPanel dash=dashh.Dash();
-//        cards.add(dash,"dashboard");
-
-
-
-        // Flexible space pushes Logout button down
-        leftPanel.add(Box.createVerticalGlue());
-
-        // Logout button positioned at bottom
-        leftPanel.add(btnLogout);
-
-        // Bottom padding
-        leftPanel.add(Box.createVerticalStrut(20));
-
-        btnDashboard.addActionListener(e->
-                {
-                    try {
-                        Dashboard.addDashboardPanel();
-                        showPanel("dashboard");
-                    } catch (ClassNotFoundException ex) {
-                        ex.printStackTrace();
-                    }
-                }
-                );
-                btnAddUser.addActionListener(e->showPanel("add_option"));
-                btnAddCourse.addActionListener(e->showPanel("acad_option"));
-                btnMaintenance.addActionListener(e->{
-                    Maintenance_mode.MM();
-                    showPanel("maintenancemode");
-                });
-//        cards.add(leftPanel, BorderLayout.WEST);
-        fm.add(cards,BorderLayout.CENTER);
-        fm.add(leftPanel,BorderLayout.WEST);
+        });
+    }
 
 //        btnDashboard.addActionListener(e->showPanel("dashboard"));
 
@@ -153,4 +157,4 @@ public class Aframe {
 
 
 
-}
+

@@ -5,8 +5,8 @@ import database.*;
 public class Add_course extends Aframe{
     public static void add() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-
+//        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
         JLabel title = new JLabel("Add New Course", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
         panel.add(title, BorderLayout.NORTH);

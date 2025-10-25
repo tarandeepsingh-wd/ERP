@@ -46,8 +46,8 @@ public class Main {
 //
 //        boolean correct = enc.check_pass("MySecret123", hashed);
 //        System.out.println("Match: " + correct);
-        Login_panel lp=new Login_panel();
-        lp.add_login_panel();
+
+
 
 
 

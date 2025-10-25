@@ -2,6 +2,7 @@ package database;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class Admin {
@@ -31,6 +32,27 @@ public class Admin {
                 return true;
             }
             return false;
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public String getname(String user_id){
+        String s1="SELECT *FROM Admin WHERE user_id=?";
+        try {
+            Erp_connector.buildConnection();
+            conn = Erp_connector.connect;
+            PreparedStatement pstmt=conn.prepareStatement(s1);
+            pstmt.setString(1, user_id);
+            ResultSet rs=pstmt.executeQuery();
+            String name="NO";
+            if (rs.next()) {
+
+                name=rs.getString("name");
+            }
+            return name;
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
         } catch (SQLException e) {

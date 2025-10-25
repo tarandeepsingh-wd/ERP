@@ -8,8 +8,8 @@ public class Add_Inst extends Aframe {
     public static void addInstPanel() {
         JPanel addStudentPanel = new JPanel();
         addStudentPanel.setLayout(new BorderLayout());
-        addStudentPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-
+//        addStudentPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        addStudentPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
         // Title
         JLabel title = new JLabel("Add New Instructor", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
