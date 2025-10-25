@@ -33,6 +33,7 @@ public class Aframe {
             Add_Admin.addAdminPanel();
             Add_Inst.addInstPanel();
             Acad_option.add();
+            Set_date.addDrop();
             Add_course.add();
             Add_Section.add();
             Edit.edit();

@@ -30,6 +30,10 @@ public class Acad_option extends Aframe{
             gbc.gridy = 2;
             buttonsPanel.add(add_change, gbc);
 
+            JButton add_date = new JButton("Set ADD/DROP");
+            gbc.gridy = 3;
+            buttonsPanel.add(add_date, gbc);
+
             adder.add(buttonsPanel, BorderLayout.CENTER);
 
             // Bottom panel for Back button
@@ -48,6 +52,10 @@ public class Acad_option extends Aframe{
             add_change.addActionListener(e -> {
                 Edit.edit();
                 showPanel("edit");
+            });
+            add_date.addActionListener(e -> {
+                Set_date.addDrop();
+                showPanel("setdate");
             });
 
             // Add to cards layout

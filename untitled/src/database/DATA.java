@@ -46,14 +46,14 @@ public class DATA extends Erp_connector {
 
 
 
-        String q2 = "INSERT INTO settings(maintenance_mode) VALUES (?)";
+        String q2 = "INSERT INTO date_time(code, add_date, drop_date, add_time, drop_time) VALUES (?, ?, ?, ?, ?)";
         PreparedStatement pstmt = Erp_connector.connect.prepareStatement(q2);
-        pstmt.setInt(1, 0);
-//        pstmt.setString(2, "SEC101");
-//        pstmt.setInt(3, 1);
+        pstmt.setString(1, "##");                         // code
+        pstmt.setDate(2, java.sql.Date.valueOf("1970-01-01"));  // add_date
+        pstmt.setDate(3, java.sql.Date.valueOf("1970-01-01"));  // drop_date
+        pstmt.setTime(4, java.sql.Time.valueOf("00:00:00"));    // add_time
+        pstmt.setTime(5, java.sql.Time.valueOf("00:00:00"));
         pstmt.executeUpdate();
-        pstmt.close();;
-
 //        Statement stmt = Erp_connector.connect.createStatement();
 //        stmt.executeUpdate(q1);
         System.out.println("table created");

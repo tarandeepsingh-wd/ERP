@@ -14,7 +14,7 @@ public class Add_Drop extends Erp_connector {
             Erp_connector.buildConnection();
             conn = Erp_connector.connect;
             PreparedStatement pstmt = conn.prepareStatement(q1);
-            pstmt.setString(1, code);
+            pstmt.setString(1, "##");
             ResultSet rs = pstmt.executeQuery();
             if (rs.next()) {
                 LocalDate last_date = rs.getDate(3).toLocalDate();
@@ -26,7 +26,7 @@ public class Add_Drop extends Erp_connector {
                     if (current_time.isAfter(last_time)) {
                         return false;
                     } else {
-                        String q2 = "SELECT *FROM section WHERE course_code=?";
+                        String q2 = "SELECT *FROM sections WHERE course_id=?";
                         PreparedStatement pstmt2 = conn.prepareStatement(q2);
                         pstmt2.setString(1,code);
                         ResultSet rs2=pstmt2.executeQuery();
@@ -35,7 +35,7 @@ public class Add_Drop extends Erp_connector {
 
                             cu_capa=cu_capa-1;
 
-                            String q21 = "UPDATE section SET current_capacity=? WHERE course_code=?";
+                            String q21 = "UPDATE sections SET current_capacity=? WHERE course_id=?";
                             PreparedStatement ps = conn.prepareStatement(q21);
                             ps.setInt(1, cu_capa);
                             ps.setString(2,code);
@@ -60,7 +60,7 @@ public class Add_Drop extends Erp_connector {
             Erp_connector.buildConnection();
             conn = Erp_connector.connect;
             PreparedStatement pstmt=conn.prepareStatement(q1);
-            pstmt.setString(1, code);
+            pstmt.setString(1, "##");
             ResultSet rs=pstmt.executeQuery();
             if (rs.next()) {
                 LocalDate start_date = rs.getDate(2).toLocalDate();
@@ -84,5 +84,40 @@ public class Add_Drop extends Erp_connector {
         return false;
     }
 
-}
+    public boolean set_add_and_drop(String add_date, String add_time, String drop_date, String drop_time) {
+        String q1 = "UPDATE date_time SET add_date=?, add_time=?, drop_date=?, drop_time=? WHERE code=?";
+        Connection conn = null;
+
+        try {
+            Erp_connector.buildConnection();
+            conn = Erp_connector.connect;
+
+            PreparedStatement pstmt = conn.prepareStatement(q1);
+
+            // Convert date and time inputs
+            java.sql.Date addSqlDate=java.sql.Date.valueOf(add_date);
+            java.sql.Time addSqlTime=java.sql.Time.valueOf(add_time+":00"); // HH:mm:ss format
+
+            java.sql.Date dropSqlDate = java.sql.Date.valueOf(drop_date);
+            java.sql.Time dropSqlTime=java.sql.Time.valueOf(drop_time+":00");
+
+            // Set parameters
+            pstmt.setDate(1, addSqlDate);
+            pstmt.setTime(2, addSqlTime);
+            pstmt.setDate(3, dropSqlDate);
+            pstmt.setTime(4, dropSqlTime);
+            pstmt.setString(5, "##");
+
+            int updated = pstmt.executeUpdate();
+            pstmt.close();
+            conn.close();
+
+            return updated > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    }
 

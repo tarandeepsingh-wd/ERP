@@ -57,7 +57,7 @@ public CourseList(){
 
 //    adding course to the student and making sure current_capacity is less than max capacity
     public boolean add_student(String code){
-        String q1= "SELECT *FROM section WHERE course_code = ?";
+        String q1= "SELECT *FROM sections WHERE course_id= ?";
         try {
             Erp_connector.buildConnection();
             conn=Erp_connector.connect;

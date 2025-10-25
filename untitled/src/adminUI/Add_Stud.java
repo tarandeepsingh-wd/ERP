@@ -111,7 +111,7 @@ public class Add_Stud extends Aframe {
         });
 
         // Back button action
-        btnBack.addActionListener(e -> Aframe.showPanel("home")); // Go back to home/dashboard
+        btnBack.addActionListener(e -> Aframe.showPanel("add_option")); // Go back to home/dashboard
 
         // Add panel to CardLayout
         cards.add(addStudentPanel, "addStudent");

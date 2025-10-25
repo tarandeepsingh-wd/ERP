@@ -48,7 +48,8 @@ public class Main {
 //        System.out.println("Match: " + correct);
 
 
-
+        Login_panel lp=new Login_panel();
+        lp.add_login_panel();
 
 
     }
