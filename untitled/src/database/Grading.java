@@ -1,6 +1,8 @@
 package database;
 import javax.swing.*;
 import java.sql.*;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Grading extends Erp_connector {
 
@@ -98,5 +100,69 @@ public class Grading extends Erp_connector {
             throw new RuntimeException(e);
         }
     }
+
+//    @org.jetbrains.annotations.NotNull
+    public static Map<String, Object> computeStats(String sectionId, String component) {
+        Map<String, Object> stats = new HashMap<>();
+        String q1="SELECT marks, max_marks, weightage FROM grade_stud WHERE section_id = ? AND component=?";
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+
+            PreparedStatement pstmt = conn.prepareStatement(q1);
+            pstmt.setString(1,sectionId);
+            pstmt.setString(2,component);
+            ResultSet rs = pstmt.executeQuery();
+
+            int totalMarks = 0;
+            int totalMax = 0;
+            int maxMark = Integer.MIN_VALUE;
+            int minMark = Integer.MAX_VALUE;
+            int studentCount = 0;
+
+            while (rs.next()) {
+                int marks = rs.getInt("marks");
+                int maxMarks = rs.getInt("max_marks");
+
+                totalMarks += marks;
+                totalMax += maxMarks;
+
+                if (marks > maxMark) {
+                    maxMark = marks;
+                }
+                if (marks < minMark) {
+                    minMark = marks;
+                }
+
+                studentCount++;
+            }
+            JFrame fmm=new JFrame();
+            if(studentCount==0){
+                JOptionPane.showMessageDialog(fmm,"No student enrolled","No Enrollment",JOptionPane.ERROR_MESSAGE);
+                return stats;
+            }
+            if(totalMarks==0){
+                JOptionPane.showMessageDialog(fmm,"Marks have not been returned","Marks",JOptionPane.ERROR_MESSAGE);
+                return stats;
+            }
+
+            int actual_total=totalMax/studentCount;
+            if (studentCount > 0) {
+                stats.put("Total Marks", actual_total);
+                stats.put("maxMark", maxMark);
+                stats.put("minMark", minMark);
+                stats.put("average", (double) totalMarks / studentCount);
+                stats.put("Total Students", studentCount);
+            }
+
+        } catch (ClassNotFoundException | SQLException e) {
+            e.printStackTrace();
+        }
+
+        return stats;
+    }
+
+
+
 }
 

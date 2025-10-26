@@ -14,7 +14,7 @@ public class Compute_grades extends  Iframe{
 
         JLabel title = new JLabel("Allot Grades", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
-        allPanel.add(title, BorderLayout.NORTH);
+//        allPanel.add(title, BorderLayout.NORTH);
 
         // Top controls
         JPanel topPanel = new JPanel(new GridBagLayout());
@@ -29,16 +29,18 @@ public class Compute_grades extends  Iframe{
         JButton fetchBtn = new JButton("Fetch Students");
 
         gbc.gridx = 0; gbc.gridy = 0;
+        topPanel.add(title);
+        gbc.gridx = 0; gbc.gridy = 1;
         topPanel.add(new JLabel("Section:"), gbc);
         gbc.gridx = 1;
         topPanel.add(sectionBox, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 1;
+        gbc.gridx = 0; gbc.gridy = 2;
         topPanel.add(new JLabel("Component:"), gbc);
         gbc.gridx = 1;
         topPanel.add(componentBox, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 2;
+        gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 2;
         topPanel.add(fetchBtn, gbc);
 
         allPanel.add(topPanel, BorderLayout.NORTH);

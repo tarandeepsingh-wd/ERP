@@ -18,6 +18,7 @@ public class My_sections extends Iframe{
         JPanel mySectionPanel = new JPanel(new BorderLayout());
         mySectionPanel.setBorder(BorderFactory.createLineBorder(Color.black, 2));
 
+
         // Top panel for selecting semester
         JPanel top = new JPanel();
         JLabel lblSem = new JLabel("Select Semester");

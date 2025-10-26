@@ -53,6 +53,29 @@ public class Instructor extends Erp_connector{
         }
     }
 
+    public Map<String, Object> getInstructorInfo(String instructor_id) {
+        Map<String, Object> data = new HashMap<>();
+        String q = "SELECT name, department, designation FROM instructor WHERE instructor_id = ?";
+        try {
+            Erp_connector.buildConnection();
+            conn=Erp_connector.connect;
+            PreparedStatement pstmt = conn.prepareStatement(q);
+            pstmt.setString(1,instructor_id);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                data.put("name", rs.getString("name"));
+                data.put("department", rs.getString("department"));
+                data.put("designation", rs.getString("designation"));
+            }
+            rs.close();
+            pstmt.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+        return data;
+    }
+
 
     public boolean check_instructor(String ins_id){
         String q = "SELECT * FROM instructor where instructor_id=?";

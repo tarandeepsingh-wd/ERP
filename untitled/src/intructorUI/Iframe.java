@@ -31,6 +31,8 @@ public class Iframe {
                   My_sections.mysec();
                   Allot_grades.grades();
                   Add_Compo.compo();
+                  Dasboard.statsPanel();
+                  Profile.profilePanel();
 //                Add_option.add();
 //                Add_Stud.addStudentPanel();
 //                Add_Admin.addAdminPanel();
@@ -146,9 +148,14 @@ public class Iframe {
 
             });
             btngrades.addActionListener(e->showPanel("allotgrades"));
+            btnDashboard.addActionListener(e->{
+                Dasboard.statsPanel();
+                showPanel("stats");
+            });
+            btnviewprofile.addActionListener(e->showPanel("profile"));
         }
 
-//        btnDashboard.addActionListener(e->showPanel("dashboard"));
+
 
 //        btnAddUser.addActionListener(new MenuAction("AddUser"));
 //        btnMaintenance.addActionListener(new MenuAction("Maintenance"));
