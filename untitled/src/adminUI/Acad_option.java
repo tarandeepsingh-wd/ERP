@@ -26,7 +26,7 @@ public class Acad_option extends Aframe{
             gbc.gridy = 1;
             buttonsPanel.add(add_sec, gbc);
 
-            JButton add_change = new JButton("Edit");
+            JButton add_change = new JButton("Edit Section");
             gbc.gridy = 2;
             buttonsPanel.add(add_change, gbc);
 

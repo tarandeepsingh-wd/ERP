@@ -32,16 +32,16 @@ public Sections(){
             pstmt.setInt(8, year);
             pstmt.setInt(9,0);
             int rows = pstmt.executeUpdate();
-            if(rows>0){
-                String q="INSERT INTO grade_prof(section_id,component,max_marks,weightage) VALUES (?,?,?,?)";
-                pstmt=conn.prepareStatement(q);
-                pstmt.setString(1,sectionId);
-                pstmt.setString(2,"##");
-                pstmt.setInt(3,-1);
-                pstmt.setInt(4,-1);
-                pstmt.executeUpdate();
-                return true;
-            }
+//            if(rows>0){
+//                String q="INSERT INTO grade_prof(section_id,component,max_marks,weightage) VALUES (?,?,?,?)";
+//                pstmt=conn.prepareStatement(q);
+//                pstmt.setString(1,sectionId);
+//                pstmt.setString(2,"##");
+//                pstmt.setInt(3,-1);
+//                pstmt.setInt(4,-1);
+//                pstmt.executeUpdate();
+//                return true;
+//            }
             return rows > 0;
         } catch (SQLIntegrityConstraintViolationException e) {
             JOptionPane.showMessageDialog(null,
@@ -299,6 +299,27 @@ public Sections(){
     }
     return false;
     }
+
+    public Set<String>sem(){
+        String q1="Select semester from sections";
+        Set<String> sem=new HashSet<>();
+        try {
+            Erp_connector.buildConnection();
+            Connection conn=Erp_connector.connect;
+            Statement stmt=conn.createStatement();
+            ResultSet rs=stmt.executeQuery(q1);
+            while(rs.next()){
+                sem.add(rs.getString("semester"));
+            }
+            stmt.close();
+            return sem;
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
 
 

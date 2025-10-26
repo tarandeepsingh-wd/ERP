@@ -193,9 +193,9 @@ public class Grades extends Erp_connector {
         Map<String, Map<String, Object>> section_taught = ins.getSectionsByInstructor(instructor_id);
 
         for (String key : section_taught.keySet()) {
-            if (key==section_id) {
+            if (key.equalsIgnoreCase(section_id)) {     //dont WRITE KEY==SECTION_ID
                 String insertProf = "INSERT INTO grade_prof (section_id, component, max_marks, weightage) VALUES (?, ?, ?, ?)";
-                String insertStud = "INSERT INTO grade_stud (section_id, roll_no ,component, marks,max_marks,grades) VALUES (?, ?, ?, ?)";
+                String insertStud = "INSERT INTO grade_stud (section_id, roll_no ,component, marks,max_marks,weightage,grade) VALUES (?, ?, ?, ?,?,?,?)";
                 Connection conn;
                 try {
                     Erp_connector.buildConnection();
@@ -223,7 +223,8 @@ public class Grades extends Erp_connector {
                             psStud.setString(3, component);
                             psStud.setInt(4, 0); // default score 0 or NULL
                             psStud.setInt(5, max_marks);
-                            psStud.setString(6,"##");
+                            psStud.setInt(6,weightage);
+                            psStud.setString(7,"##");
                             psStud.executeUpdate();
                         }
 
@@ -268,6 +269,87 @@ public class Grades extends Erp_connector {
 
         return gradeMap;
     }
+//useful for getting the component that have been added for a particular section and used in computing the grades
+    public List<String> getComponents(String section_id) {
+        List<String> components = new ArrayList<>();
+        String query = "SELECT component FROM grade_prof WHERE section_id = ?";
+        Connection conn;
+        PreparedStatement pstmt;
+        ResultSet rs;
+        try {
+            Erp_connector.buildConnection();
+            conn = Erp_connector.connect;
+            pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, section_id);
+            rs = pstmt.executeQuery();
+            while (rs.next()) {
+                components.add(rs.getString("component"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return components;
+    }
+
+
+//    helpful to get the list of students when the prof added some component and then it get also added in thr grade_stud and now to call those
+//    students to allot the the grades
+    public List<Map<String, Object>> getStudentsForComponent(String section_id, String component) {
+        List<Map<String, Object>> studentData = new ArrayList<>();
+
+        String query = "SELECT roll_no, marks, max_marks, weightage FROM grade_stud WHERE section_id = ? AND component = ?";
+
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, section_id);
+            pstmt.setString(2, component);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                Map<String, Object> row = new HashMap<>();
+                row.put("roll_no", rs.getInt("roll_no"));
+                row.put("marks", rs.getInt("marks"));
+                row.put("max_marks", rs.getInt("max_marks"));
+                row.put("weightage", rs.getInt("weightage"));
+                studentData.add(row);
+            }
+
+            pstmt.close();
+            rs.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return studentData;
+    }
+
+
+    public boolean updateMarks(String section_id, String component, int roll_no, int marks) {
+        String updateQuery = "UPDATE grade_stud SET marks = ? WHERE section_id = ? AND component = ? AND roll_no = ?";
+
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+
+            PreparedStatement pstmt = conn.prepareStatement(updateQuery);
+            pstmt.setInt(1, marks);
+            pstmt.setString(2, section_id);
+            pstmt.setString(3, component);
+            pstmt.setInt(4, roll_no);
+
+            int rows = pstmt.executeUpdate();
+            pstmt.close();
+
+            return rows > 0;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 
 }
 

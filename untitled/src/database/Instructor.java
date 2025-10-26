@@ -120,7 +120,7 @@ public class Instructor extends Erp_connector{
         }
     }
 
-        //  Get all sections taught by this instructor (joining with sections table)
+        //  Get all sections taught by this instructor (joining with sections table)...by sem
     public Map<String,Map<String, Object>> getSectionsByInstructor(String instructor_id) {
         Map<String, Map<String, Object>> sectionsMap = new HashMap<>();
         String query = "SELECT * FROM sections WHERE instructor_id = ?";
@@ -134,7 +134,7 @@ public class Instructor extends Erp_connector{
                 Map<String, Object> sectionDetails = new HashMap<>();
                 sectionDetails.put("section_id", rs.getString("section_id"));
                 sectionDetails.put("course_id", rs.getString("course_id"));
-                sectionDetails.put("instructor_id", rs.getInt("instructor_id"));
+                sectionDetails.put("instructor_id", rs.getString("instructor_id"));
                 sectionDetails.put("day_time", rs.getString("day_time"));
                 sectionDetails.put("room", rs.getString("room"));
                 sectionDetails.put("capacity", rs.getInt("capacity"));
@@ -149,6 +149,7 @@ public class Instructor extends Erp_connector{
     }
 
 
+//    heelpful to fo adding component
     public List<String> getSection(String instructor_id) {
         String query = "SELECT section_id FROM sections WHERE instructor_id = ?";
         List<String> sections = new ArrayList<>();
@@ -167,6 +168,35 @@ public class Instructor extends Erp_connector{
             e.printStackTrace();
         }
         return sections;
+    }
+
+
+    public Map<String,Map<String,Object>> getmysection(String instructor_id,String sem){
+        Map<String, Map<String, Object>> mysection = new HashMap<>();
+        String query = "SELECT * FROM sections WHERE instructor_id = ? AND semester=?";
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, instructor_id);
+            pstmt.setString(2,sem);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                Map<String, Object> sectionDetails = new HashMap<>();
+                sectionDetails.put("section_id", rs.getString("section_id"));
+                sectionDetails.put("course_id", rs.getString("course_id"));
+//                sectionDetails.put("instructor_id", rs.getInt("instructor_id"));
+                sectionDetails.put("day_time", rs.getString("day_time"));
+                sectionDetails.put("room", rs.getString("room"));
+                sectionDetails.put("capacity", rs.getInt("capacity"));
+//                sectionDetails.put("semester", rs.getString("semester"));
+                sectionDetails.put("year", rs.getInt("year"));
+                mysection.put(rs.getString("section_id"), sectionDetails);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return mysection;
     }
 
     public int gettotalins() throws ClassNotFoundException {

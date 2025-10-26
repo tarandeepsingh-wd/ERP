@@ -1,6 +1,7 @@
 package service;
 import authen.*;
 import database.*;
+import intructorUI.*;
 import studentUI.*;
 //import instructorUI.*;
 import adminUI.*;
@@ -27,10 +28,13 @@ public class Linking {
                     fm.set_user_id(email_id);
                     JFrame FM=fm.giveFrame();
                     FM.setVisible(true);
-
                 }
-                if(ch=="instructor"){
+                if(ch.equalsIgnoreCase("instructor")){
 //                    open insytructor jframe
+                    Iframe insf=new Iframe();
+                    insf.set_user_id(email_id);
+                    JFrame fm=insf.giveFrame();
+                    fm.setVisible(true);
                 }
                 if(ch.equalsIgnoreCase("admin")){
                     Aframe af=new Aframe();
