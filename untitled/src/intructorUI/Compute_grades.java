@@ -135,6 +135,17 @@ public class Compute_grades extends  Iframe{
             }
         });
 
+        calculate_grade.addActionListener(e->{
+            String sec = (String) sectionBox.getSelectedItem();
+            Grading gdg=new Grading();
+            boolean check=gdg.finalizeGrades(sec);
+            if(check==true){
+                JOptionPane.showMessageDialog(fm, "Grades Alloted","Grades",JOptionPane.INFORMATION_MESSAGE);
+            }
+            else{
+                JOptionPane.showMessageDialog(fm,"Error in uploading the grades","Grades",JOptionPane.ERROR_MESSAGE);
+            }
+        });
         back.addActionListener(e->showPanel("allotgrades"));
     }
 }

@@ -1,10 +1,12 @@
 package database;
+import javax.swing.*;
 import java.sql.*;
 
 public class Grading extends Erp_connector {
 
     public boolean finalizeGrades(String section_id) {
         Connection conn = null;
+        JFrame fmm=new JFrame();
         try {
              Erp_connector.buildConnection();
              conn=Erp_connector.connect;
@@ -19,9 +21,11 @@ public class Grading extends Erp_connector {
                 double totalWeight = rsCheck.getDouble("total_weight");
                 if (totalWeight != 100) {
                     System.out.println("Total weightage for section " + section_id + " is not 100. It is " + totalWeight);
+                    JOptionPane.showMessageDialog(fmm,"Total is not 100,it is "+totalWeight,"Weightage",JOptionPane.INFORMATION_MESSAGE);
                     return false;
                 }
             } else {
+                JOptionPane.showMessageDialog(fmm,"No components found ","NO COMPONENTS",JOptionPane.INFORMATION_MESSAGE);
                 System.out.println("No components found for section " + section_id);
                 return false;
             }
@@ -52,6 +56,7 @@ public class Grading extends Erp_connector {
                 }
 
                 if (totalMax == 0) {
+                    JOptionPane.showMessageDialog(fmm,"no data for the roll no. is added:"+roll_no,"NO DATA",JOptionPane.INFORMATION_MESSAGE);
                     System.out.println("No marks data for Roll No: " + roll_no + " in Section: " + section_id);
                     continue;
                 }
@@ -82,7 +87,7 @@ public class Grading extends Erp_connector {
                 pstmt4.setInt(3, roll_no);
                 pstmt4.executeUpdate();
 
-                System.out.println("Roll No: " + roll_no + " | Total: " + totalMarks + "/" + totalMax + " | %: " + percentage + " | Grade: " + grade);
+//                System.out.println("Roll No: " + roll_no + " | Total: " + totalMarks + "/" + totalMax + " | %: " + percentage + " | Grade: " + grade);
             }
             return true;
 
