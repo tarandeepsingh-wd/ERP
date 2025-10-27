@@ -119,7 +119,7 @@ public class Compute_grades extends  Iframe{
             String comp = (String) componentBox.getSelectedItem();
             Grades gd = new Grades();
             boolean ch=false;
-            if (table.isEditing()) {
+            if (table.isEditing()) {     // DEMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM ...........WASTED ALMOST A DAY..... ON THIS SHIT
                 table.getCellEditor().stopCellEditing();
             }
             if(tableModel.getRowCount()>0){
