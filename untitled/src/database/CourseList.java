@@ -55,24 +55,33 @@ public CourseList(){
         }
     }
 
-//    adding course to the student and making sure current_capacity is less than max capacity
-    public boolean add_student(String code){
-        String q1= "SELECT *FROM sections WHERE course_id= ?";
+//    increasing the s current_capacity is less than max capacity
+    public boolean add_student(String code,String section_id){
+        String q1= "SELECT *FROM sections WHERE course_id= ? AND section_id=?";
+        System.out.println("Checking capacity for section: " + section_id);
+
+        JFrame fm=new JFrame();
         try {
             Erp_connector.buildConnection();
             conn=Erp_connector.connect;
             PreparedStatement ps=conn.prepareStatement(q1);
             ps.setString(1, code);
+            ps.setString(2,section_id);
             ResultSet rs=ps.executeQuery();
+            rs.next();
             int cu_capa=rs.getInt(9);
             if(rs.getInt(6)>cu_capa){
-                String q2="UPDATE section SET current_capacity=? WHERE course_code=?";
+                String q2="UPDATE sections SET current_capacity=? WHERE course_id=? AND section_id=?";
                 PreparedStatement pstmt=conn.prepareStatement(q2);
                 pstmt.setInt(1,cu_capa+1);
                 pstmt.setString(2,code);
+                pstmt.setString(3,section_id);
+                pstmt.executeUpdate();
                 return true;
+            }else {
+                JOptionPane.showMessageDialog(fm, "No seat available for:"+code, "All filled", JOptionPane.ERROR_MESSAGE);
+                return false;
             }
-            return false;
         } catch (ClassNotFoundException | SQLException e) {
             throw new RuntimeException(e);
         }

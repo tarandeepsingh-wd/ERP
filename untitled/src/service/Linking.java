@@ -24,7 +24,7 @@ public class Linking {
                 ch=rs.getString("who");
                 if(ch.equalsIgnoreCase("student")){
 //                    open student jframe
-                    Frame fm=new Frame();
+                    Sframe fm=new Sframe();
                     fm.set_user_id(email_id);
                     JFrame FM=fm.giveFrame();
                     FM.setVisible(true);

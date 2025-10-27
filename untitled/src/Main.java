@@ -1,8 +1,7 @@
 import database.*;
 import authen.*;
-import studentUI.Frame;
 import ui.Login_panel;
-import database.*;
+
 import java.sql.*;
 
 public class Main {

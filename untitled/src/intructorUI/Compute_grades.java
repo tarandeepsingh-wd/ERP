@@ -118,11 +118,15 @@ public class Compute_grades extends  Iframe{
             String sec = (String) sectionBox.getSelectedItem();
             String comp = (String) componentBox.getSelectedItem();
             Grades gd = new Grades();
-            boolean ch=true;
+            boolean ch=false;
+            if (table.isEditing()) {
+                table.getCellEditor().stopCellEditing();
+            }
             if(tableModel.getRowCount()>0){
             for (int i = 0; i < tableModel.getRowCount(); i++) {   //iterate over a table to make sure that marks will be updated
                 int roll = (int) tableModel.getValueAt(i, 0);
                 int marks = Integer.parseInt(tableModel.getValueAt(i, 1).toString());
+                System.out.println("Row " + i + " value: " + marks);
                 ch=gd.updateMarks(sec, comp, roll, marks);
             }
             if(ch==true) {

@@ -335,13 +335,22 @@ public class Grades extends Erp_connector {
 
             PreparedStatement pstmt = conn.prepareStatement(updateQuery);
             pstmt.setInt(1, marks);
-            pstmt.setString(2, section_id);
-            pstmt.setString(3, component);
+            pstmt.setString(2, section_id.trim());
+            pstmt.setString(3, component.trim());
             pstmt.setInt(4, roll_no);
-
+            System.out.println("Trying to update:");
+            System.out.println("section_id: [" + section_id + "]");
+            System.out.println("component: [" + component + "]");
+            System.out.println("roll_no: " + roll_no);
+            System.out.println("marks: " + marks);
             int rows = pstmt.executeUpdate();
             pstmt.close();
-
+            if(rows>0){
+                System.out.println("marks updated");
+            }
+            else{
+                System.out.println("fake");
+            }
             return rows > 0;
 
         } catch (Exception e) {

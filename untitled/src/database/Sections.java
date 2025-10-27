@@ -320,7 +320,62 @@ public Sections(){
         }
     }
 
+    public List<String[]> coursedetails(String sem) {
+        String q1 = "SELECT course_id, instructor_id, capacity FROM sections WHERE semester=?";
+        String get_name = "SELECT name FROM instructor WHERE instructor_id=?";
+        String get_details = "SELECT title, credits FROM courselist WHERE code=?";
+        List<String[]> courses = new ArrayList<>();
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+
+            PreparedStatement pstmt = conn.prepareStatement(q1);
+            pstmt.setString(1, sem);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                String course_id = rs.getString("course_id");
+                String instructor_id = rs.getString("instructor_id");
+                int capacity_int = rs.getInt("capacity");
+                String capacity = Integer.toString(capacity_int);
+
+                PreparedStatement ps1 = conn.prepareStatement(get_details);
+                ps1.setString(1, course_id);
+                ResultSet rs1 = ps1.executeQuery();
+                String title = "";
+                int  credits_int =0;
+                if (rs1.next()) {
+                    title = rs1.getString("title");
+                    credits_int=rs1.getInt("credits");
+                }
+                String credits=Integer.toString(credits_int);
+                System.out.println(title);
+                System.out.println(credits);
+
+                PreparedStatement ps2 = conn.prepareStatement(get_name);
+                ps2.setString(1, instructor_id);
+                ResultSet rs2 = ps2.executeQuery();
+                String instructor_name = "";
+                if (rs2.next()) {
+                    instructor_name = rs2.getString("name");
+                }
+                System.out.println(instructor_name);
+                System.out.println(course_id);
+                String[] details = new String[5];
+                details[0] = course_id;
+                details[1] = title;
+                details[2] = credits;
+                details[3] = instructor_name;
+                details[4] = capacity;
+                courses.add(details);
+            }
+            rs.close();
+            pstmt.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return courses;
+    }
 
 
-
-}
+    }

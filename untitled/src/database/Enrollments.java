@@ -1,5 +1,6 @@
 package database;
 
+import javax.swing.*;
 import java.util.*;
 import java.sql.*;
 
@@ -22,38 +23,159 @@ public class Enrollments extends Erp_connector {
         }
     }
 
+    public boolean isAlreadyEnrolled(String courseId, int rollNo) {
+        String q1 = "SELECT section_id FROM sections WHERE course_id = ?";
+        String q2 = "SELECT 1 FROM enrollments WHERE roll_no = ? AND section_id = ?";
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            PreparedStatement ps1 = conn.prepareStatement(q1);
+            ps1.setString(1, courseId);
+            ResultSet rs1 = ps1.executeQuery();
+            while (rs1.next()) {
+                String sectionId = rs1.getString("section_id");
+                PreparedStatement ps2 = conn.prepareStatement(q2);
+                ps2.setInt(1, rollNo);
+                ps2.setString(2, sectionId);
+                ResultSet rs2 = ps2.executeQuery();
+
+                if (rs2.next()) {
+                    rs2.close();
+                    ps2.close();
+                    rs1.close();
+                    ps1.close();
+                    return true;
+                }
+                rs2.close();
+                ps2.close();
+            }
+            rs1.close();
+            ps1.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+        return false;
+    }
+
+
+
+
+
+
 //    before adding make sure run the function of Add_Drop
-    public boolean addEnrollment(int studentId, String sectionId, String status) {
-        if(!isDuplicate(studentId,sectionId)) {
-            String query = "INSERT INTO enrollments(student_id, section_id, status) VALUES (?, ?, ?)";
+    public boolean addEnrollment(int studentId, String sectionId,String course_id) {
+        JFrame fm=new JFrame();
+        if(!isAlreadyEnrolled(course_id,studentId)) {
+            String query = "INSERT INTO enrollments(roll_no, section_id) VALUES (?, ?)";
             try {
                 Erp_connector.buildConnection();
                 Connection conn = Erp_connector.connect;
                 PreparedStatement pstmt = conn.prepareStatement(query);
                 pstmt.setInt(1, studentId);
                 pstmt.setString(2, sectionId);
-                pstmt.setString(3, status);
                 int rows = pstmt.executeUpdate();
                 if(rows>0){
-                    String q1="INSERT INTO grade_stud(section_id, roll_no,component,marks,max_marks,grades) VALUES (?, ?, ?,?,?,?)";
-                    pstmt=conn.prepareStatement(q1);
-                    pstmt.setString(1,sectionId);
-                    pstmt.setInt(2,studentId);
-                    pstmt.setString(3,"##");
-                    pstmt.setInt(4,-1);
-                    pstmt.setInt(5,-1);
-                    pstmt.setString(6,"##");
-                    pstmt.executeUpdate();
+//                    String q1="INSERT INTO grade_stud(section_id, roll_no,component,marks,max_marks,grades) VALUES (?, ?, ?,?,?,?)";
+//                    pstmt=conn.prepareStatement(q1);
+//                    pstmt.setString(1,sectionId);
+//                    pstmt.setInt(2,studentId);
+//                    pstmt.setString(3,"##");
+//                    pstmt.setInt(4,-1);
+//                    pstmt.setInt(5,-1);
+//                    pstmt.setString(6,"##");
+//                    pstmt.executeUpdate();
+                    System.out.println("add_enroll pass");
                     return true;
                 }
+                System.out.println("add_enroll failed");
                 return false;
             } catch (Exception e) {
                 System.out.println(e.getMessage());
                 return false;
             }
         }
+        else{
+            JOptionPane.showMessageDialog(fm,"Already Enrolled in the section:"+sectionId,"Enrolled",JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+    }
+
+    public boolean final_add(String course_id,String Section_id,int roll_no){
+        System.out.println("---- Trying to register ----");
+        System.out.println("Course: " + course_id + " | Section: " + Section_id + " | Roll: " + roll_no);
+        if(!isEnrolledInCourse(roll_no,course_id)){
+        boolean ch=false;
+        boolean ch1=false;
+        boolean ch2=false;
+        CourseList cl=new CourseList();
+        Add_Drop chec_time=new Add_Drop();
+        if(chec_time.course_add_student()){
+            ch=true;
+            System.out.println("Add period check: " + ch);
+
+        }
+
+        if(!isAlreadyEnrolled(course_id,roll_no)){
+
+            ch1=true;
+            System.out.println("Already enrolled in Section: " + !ch1);
+        }
+        if(cl.add_student(course_id,Section_id)){
+            addEnrollment(roll_no,Section_id,course_id);
+            ch2=true;
+            System.out.println("Capacity update result: " + ch2);
+        }
+        if(ch1 && ch2 && ch){
+            return true;
+        }
+        return false;
+        }
+        System.out.println("Already enrolled in this course");
+        return false;
+
+    }
+
+//    check if the student with same course-id is alreaady registered or not
+    public boolean isEnrolledInCourse(int rollNo, String courseId) {
+        JFrame fm=new JFrame();
+        String q1 = "SELECT section_id FROM enrollments WHERE roll_no = ?";
+        String q2 = "SELECT course_id FROM sections WHERE section_id = ?";
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            PreparedStatement ps1 = conn.prepareStatement(q1);
+            ps1.setInt(1, rollNo);
+            ResultSet rs1 = ps1.executeQuery();
+            while (rs1.next()) {
+                String sectionId = rs1.getString("section_id");
+                PreparedStatement ps2 = conn.prepareStatement(q2);
+                ps2.setString(1, sectionId);
+                ResultSet rs2 = ps2.executeQuery();
+                if (rs2.next()) {
+                    String foundCourseId = rs2.getString("course_id");
+                    if (foundCourseId.equals(courseId)) {
+                        rs2.close();
+                        ps2.close();
+                        rs1.close();
+                        ps1.close();
+                        JOptionPane.showMessageDialog(fm,"Already registered in this course:"+courseId,"Registered",JOptionPane.ERROR_MESSAGE);
+                        return true;
+                    }
+                }
+                rs2.close();
+                ps2.close();
+            }
+            rs1.close();
+            ps1.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+
         return false;
     }
+
 
     //    before removing make sure to run the function of Add_Drop to check the last date of drop
     public boolean removeEnrollment(int studentId, String sectionId){

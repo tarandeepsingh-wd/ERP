@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import  database.CourseList.*;
 
+import javax.swing.*;
+
 public class Add_Drop extends Erp_connector {
     private Connection conn;
 
@@ -54,7 +56,7 @@ public class Add_Drop extends Erp_connector {
 
 
 //    if a student wants to add the course then it adds and increases the current capacity
-    public boolean course_add_student(String code) {
+    public boolean course_add_student() {
         String q1 = "SELECT *FROM date_time WHERE code=?";
         try {
             Erp_connector.buildConnection();
@@ -62,6 +64,7 @@ public class Add_Drop extends Erp_connector {
             PreparedStatement pstmt=conn.prepareStatement(q1);
             pstmt.setString(1, "##");
             ResultSet rs=pstmt.executeQuery();
+            JFrame fm=new JFrame();
             if (rs.next()) {
                 LocalDate start_date = rs.getDate(2).toLocalDate();
                 LocalDate current_date = LocalDate.now();
@@ -70,12 +73,15 @@ public class Add_Drop extends Erp_connector {
                     LocalTime current_time = LocalTime.now();
                     LocalTime start_time = rs.getTime(4).toLocalTime();
                     if (current_time.isBefore(start_time)) {
+                        JOptionPane.showMessageDialog(fm, "Add period will start at:" + start_time, "Not started", JOptionPane.ERROR_MESSAGE);
                         return false;
                     } else {
-                        CourseList cl=new CourseList();
-                        boolean check=cl.add_student(code);
-                        return check;
+//                        CourseList cl = new CourseList();
+//                        boolean check = cl.add_student(code,section_id);
+                        return true;
                     }
+                }else{
+                    JOptionPane.showMessageDialog(fm, "Add date is:"+start_date, "Not started", JOptionPane.ERROR_MESSAGE);
                 }
             }
         } catch (Exception e) {

@@ -89,9 +89,7 @@ public class Add_Section extends Aframe {
             String sem = txtSem.getText().trim();
             String yearStr = txtYear.getText().trim();
 
-            if (sectionId.isEmpty() || instId.isEmpty() || room.isEmpty()
-                    || capacityStr.isEmpty() || dayTime.isEmpty()
-                    || sem.isEmpty() || yearStr.isEmpty()) {
+            if (sectionId.isEmpty() || instId.isEmpty() || room.isEmpty() || capacityStr.isEmpty() || dayTime.isEmpty() || sem.isEmpty() || yearStr.isEmpty()) {
                 JOptionPane.showMessageDialog(fm, "All fields are required", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
