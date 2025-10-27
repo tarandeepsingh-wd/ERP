@@ -59,10 +59,6 @@ public class Enrollments extends Erp_connector {
     }
 
 
-
-
-
-
 //    before adding make sure run the function of Add_Drop
     public boolean addEnrollment(int studentId, String sectionId,String course_id) {
         JFrame fm=new JFrame();
@@ -117,7 +113,6 @@ public class Enrollments extends Erp_connector {
         }
 
         if(!isAlreadyEnrolled(course_id,roll_no)){
-
             ch1=true;
             System.out.println("Already enrolled in Section: " + !ch1);
         }
