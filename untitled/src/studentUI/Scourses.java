@@ -16,7 +16,7 @@ public class Scourses extends Sframe{
 
         JLabel title = new JLabel("Register Courses", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
-//        panel.add(title, BorderLayout.NORTH);
+        panel.add(title, BorderLayout.NORTH);
 
         JPanel form = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -53,10 +53,10 @@ public class Scourses extends Sframe{
 //        JButton btnLoad = new JButton("Load Courses");
 
         gbc.gridx = 0; gbc.gridy = 0;
-        form.add(title,gbc);
-        gbc.gridx = 0; gbc.gridy = 3;
+//        form.add(title,gbc);
+        gbc.gridx = 0; gbc.gridy = 1;
         form.add(lblSem, gbc);
-        gbc.gridx = 0; gbc.gridy=4;
+        gbc.gridx = 0; gbc.gridy=2;
         form.add(cmbSem, gbc);
 
         gbc.gridx = 0; gbc.gridy = 5;

@@ -40,7 +40,8 @@ public class Main {
 //checking encryption;
 //        Password_Encryption enc = new Password_Encryption();
 //
-//        String hashed = enc.hash_pass("MySecret123");
+//        String hashed = enc.hash_pass
+//        ("MySecret123");
 //        System.out.println("Hashed password: " + hashed);
 //
 //        boolean correct = enc.check_pass("MySecret123", hashed);

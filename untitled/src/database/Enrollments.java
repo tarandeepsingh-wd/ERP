@@ -172,9 +172,26 @@ public class Enrollments extends Erp_connector {
     }
 
 
+//    in order to drop the course ,,,, get the course_id,section_id,and roll_no
+public boolean final_drop(String section_id,String course_id,int roll_no){
+        boolean ch=true;
+        Add_Drop adrp=new Add_Drop();
+        if(!adrp.course_drop_student(course_id,section_id)){
+            JOptionPane.showMessageDialog(null,"drop period is finished","No drop",JOptionPane.ERROR_MESSAGE);
+            ch=false;
+            return false;
+        }
+        if(ch && removeEnrollment(roll_no,section_id)){
+            return true;
+        }
+        return false;
+}
+
+
+
     //    before removing make sure to run the function of Add_Drop to check the last date of drop
     public boolean removeEnrollment(int studentId, String sectionId){
-        String query = "DELETE FROM enrollments WHERE student_id = ? AND section_id = ?";
+        String query = "DELETE FROM enrollments WHERE roll_no = ? AND section_id = ?";
         try {
             Erp_connector.buildConnection();
             Connection conn = Erp_connector.connect;
@@ -201,7 +218,7 @@ public class Enrollments extends Erp_connector {
 //    BASED ON THIS WE WILL THEN FETCH THE COURSE ID FROM SECTION DAO AND THEN FROM THAT WE WILL FETCH COURSE DETAIL... also helpful to show grades
     public List<String> getStudentEnrollments(int studentId) {
         List<String> courses = new ArrayList<>();
-        String query = "SELECT section_id FROM enrollments WHERE student_id = ?";
+        String query = "SELECT section_id FROM enrollments WHERE roll_no = ?";
         try {
             Erp_connector.buildConnection();
             Connection conn = Erp_connector.connect;
@@ -216,6 +233,21 @@ public class Enrollments extends Erp_connector {
         }
         return courses;
     }
+
+
+//    helpful to display the my_sections for student
+    public Map<String,Map<String,Object>> get_enrolled_section_details(int roll_no){
+        Map<String,Map<String,Object>> details=new HashMap<>();
+        List<String> sections=new ArrayList<>();
+        sections=getStudentEnrollments(roll_no);
+        Sections sectn=new Sections();
+        for(String secs:sections){
+            details.put(secs,sectn.getSectionDetail(secs));
+        }
+        return details;
+    }
+
+
 
     public boolean updateStatus(int studentId, String sectionId, String newStatus) {
         String query = "UPDATE enrollments SET status = ? WHERE student_id = ? AND section_id = ?";

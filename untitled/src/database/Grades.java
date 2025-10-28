@@ -240,7 +240,7 @@ public class Grades extends Erp_connector {
         return false;
     }
 
-// helpful for showing grades of a student
+// helpful for showing grades of a student.....final grades like A,B,C,D,E,F.....MAKE IT EFFECTIVE... WHEN ONE OF THE GRADES IN AN OF THE COMPONENT IS ## THEN DONT ADD GRADE.....
     public Map<String, String> getFinalGrades(int roll_no) {
         Map<String, String> gradeMap = new HashMap<>();
         String query = "SELECT section_id, grade FROM grade_stud WHERE roll_no = ?";

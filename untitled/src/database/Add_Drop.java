@@ -9,8 +9,8 @@ import javax.swing.*;
 public class Add_Drop extends Erp_connector {
     private Connection conn;
 
-//    if a student wants to drop the course then decrease capacity and remove the course
-    public boolean course_drop_student(String code) {
+//    if a student wants to drop the course then decrease capacity and remove the course....need to change as it will decrease the capacity from all the sections linked to  thst course_id
+    public boolean course_drop_student(String code, String section_id) {
         String q1 = "SELECT *FROM date_time WHERE code=?";
         try {
             Erp_connector.buildConnection();
@@ -28,19 +28,19 @@ public class Add_Drop extends Erp_connector {
                     if (current_time.isAfter(last_time)) {
                         return false;
                     } else {
-                        String q2 = "SELECT *FROM sections WHERE course_id=?";
+                        String q2 = "SELECT *FROM sections WHERE course_id=? AND section_id=?";
                         PreparedStatement pstmt2 = conn.prepareStatement(q2);
                         pstmt2.setString(1,code);
+                        pstmt2.setString(2,section_id);
                         ResultSet rs2=pstmt2.executeQuery();
                         if (rs2.next()) {
                             int cu_capa = rs2.getInt(9);
-
                             cu_capa=cu_capa-1;
-
-                            String q21 = "UPDATE sections SET current_capacity=? WHERE course_id=?";
+                            String q21 = "UPDATE sections SET current_capacity=? WHERE course_id=? AND section_id=?";
                             PreparedStatement ps = conn.prepareStatement(q21);
                             ps.setInt(1, cu_capa);
                             ps.setString(2,code);
+                            ps.setString(3,section_id);
                             ps.executeUpdate();
                             return true;
 

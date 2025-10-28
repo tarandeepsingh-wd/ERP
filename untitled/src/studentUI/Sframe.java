@@ -27,6 +27,8 @@ public class Sframe {
         // Add sample content
 //        cards.add(new JLabel("Welcome, " + user_id, SwingConstants.CENTER), "home");\
         Scourses.courses();
+        Scourses.courses();
+        Smysections.mySections();
 //            Dashboard.addDashboardPanel();
 //            Add_option.add();
 //            Add_Stud.addStudentPanel();
@@ -146,6 +148,11 @@ public class Sframe {
         btncourses.addActionListener(e->{
             Scourses.courses();
             showPanel("scourses");
+        });
+
+        btnmysection.addActionListener(e->{
+            Smysections.mySections();
+            showPanel("mysections");
         });
     }
 }
