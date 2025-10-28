@@ -241,34 +241,66 @@ public class Grades extends Erp_connector {
     }
 
 // helpful for showing grades of a student.....final grades like A,B,C,D,E,F.....MAKE IT EFFECTIVE... WHEN ONE OF THE GRADES IN AN OF THE COMPONENT IS ## THEN DONT ADD GRADE.....
-    public Map<String, String> getFinalGrades(int roll_no) {
-        Map<String, String> gradeMap = new HashMap<>();
-        String query = "SELECT section_id, grade FROM grade_stud WHERE roll_no = ?";
+public Set<Map<String, Object>> getFinalGrades(int roll_no) {
+    Set<Map<String, Object>> resultList = new HashSet<>();
 
-        try {
-            Erp_connector.buildConnection();
-            Connection conn = connect;
-            PreparedStatement pstmt = conn.prepareStatement(query);
-            pstmt.setInt(1, roll_no);
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
-                String section_id = rs.getString("section_id");
-                String grade = rs.getString("grade");
+    String qGrades = "SELECT section_id, grade FROM grade_stud WHERE roll_no = ?";
+    String qCourseId = "SELECT course_id FROM sections WHERE section_id = ?";
+    String qCourseDetails = "SELECT title, credits FROM courselist WHERE code = ?";
 
-                // Ensure section_id is unique in the map
-                if (!gradeMap.containsKey(section_id)) {
-                    gradeMap.put(section_id, grade);
-                }
+    try {
+        Erp_connector.buildConnection();
+        Connection conn = connect;
+
+        PreparedStatement pstmtGrades = conn.prepareStatement(qGrades);
+        pstmtGrades.setInt(1, roll_no);
+        ResultSet rsGrades = pstmtGrades.executeQuery();
+
+        while (rsGrades.next()) {
+            String sectionId = rsGrades.getString("section_id");
+            String grade = rsGrades.getString("grade");
+            if (grade == null || grade.equals("##")) {
+                grade = "Not Allotted";
             }
+            Map<String, Object> data = new HashMap<>();
+            data.put("section_id", sectionId);
+            data.put("grade", grade);
+            PreparedStatement pstmtCourseId = conn.prepareStatement(qCourseId);
+            pstmtCourseId.setString(1, sectionId);
+            ResultSet rsCourseId = pstmtCourseId.executeQuery();
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } catch (ClassNotFoundException e) {
-            throw new RuntimeException(e);
+            String courseId = null;
+            if (rsCourseId.next()) {
+                courseId = rsCourseId.getString("course_id");
+                data.put("course_id", courseId);
+            }
+            rsCourseId.close();
+            pstmtCourseId.close();
+            if (courseId != null) {
+                PreparedStatement pstmtCourseDetails = conn.prepareStatement(qCourseDetails);
+                pstmtCourseDetails.setString(1, courseId);
+                ResultSet rsCourseDetails = pstmtCourseDetails.executeQuery();
+
+                if (rsCourseDetails.next()) {
+                    data.put("course_title", rsCourseDetails.getString("title"));
+                    data.put("credits", rsCourseDetails.getInt("credits"));
+                }
+                rsCourseDetails.close();
+                pstmtCourseDetails.close();
+            }
+            resultList.add(data);
         }
+        rsGrades.close();
+        pstmtGrades.close();
 
-        return gradeMap;
+    } catch (Exception ex) {
+        ex.printStackTrace();
     }
+
+    return resultList;
+}
+
+
 //useful for getting the component that have been added for a particular section and used in computing the grades
     public List<String> getComponents(String section_id) {
         List<String> components = new ArrayList<>();

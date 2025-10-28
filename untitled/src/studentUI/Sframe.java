@@ -29,6 +29,9 @@ public class Sframe {
         Scourses.courses();
         Scourses.courses();
         Smysections.mySections();
+        Sgrades.grades();
+        Sfinal.finalGrades();
+        Stt.timetableUI();
 //            Dashboard.addDashboardPanel();
 //            Add_option.add();
 //            Add_Stud.addStudentPanel();
@@ -154,5 +157,21 @@ public class Sframe {
             Smysections.mySections();
             showPanel("mysections");
         });
+        btngrade.addActionListener(e->{
+            Sgrades.grades();
+            showPanel("sgrades");
+        });
+
+        btntt.addActionListener(e->{
+            Stt.timetableUI();
+            showPanel("timetable");
+        });
+        btnprofile.addActionListener(e->{
+            Sprofile.profileUI();
+            showPanel("profile");
+        });
+
+
+
     }
 }

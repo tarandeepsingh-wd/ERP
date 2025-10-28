@@ -265,4 +265,89 @@ public boolean final_drop(String section_id,String course_id,int roll_no){
             return false;
         }
     }
+
+
+
+//    helpful to show/get the the table to get the details of grades
+public List<Map<String, Object>> getGradesForSection(int roll_no, String sectionId) {
+    List<Map<String, Object>> gradeList = new ArrayList<>();
+    String query = "SELECT component, marks, max_marks , grade FROM grade_stud WHERE roll_no = ? AND section_id = ?";
+    try {
+        Erp_connector.buildConnection();
+        Connection conn = Erp_connector.connect;
+        PreparedStatement pstmt = conn.prepareStatement(query);
+        pstmt.setInt(1, roll_no);
+        pstmt.setString(2, sectionId);
+
+        ResultSet rs = pstmt.executeQuery();
+
+        while (rs.next()) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("component", rs.getString("component"));
+            data.put("max_scored", rs.getDouble("marks"));
+            data.put("max_marks", rs.getDouble("max_marks"));
+            data.put("total_grade", rs.getString("grade"));
+//            String grades= rs.getString("grade");            if(!grades.equalsIgnoreCase("##")){
+//                data.put("total_grade", rs.getString("total_grade"));
+//            }
+//            else{
+//                data.pu
+//            }
+//            System.out.println("=============================");
+//            System.out.println(rs.getString("grade"));
+            gradeList.add(data);
+        }
+
+        rs.close();
+        pstmt.close();
+
+    } catch (Exception ex) {
+        ex.printStackTrace();
+    }
+
+    return gradeList;
+}
+
+    public List<Map<String, Object>> getTimeTableData(int rollNo) {
+        List<Map<String, Object>> list = new ArrayList<>();
+
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            List<String> sectionList = getStudentEnrollments(rollNo);
+            String q1 = "SELECT course_id, day_time FROM sections WHERE section_id=?";
+            String q2 = "SELECT title FROM courselist WHERE code=?";
+            PreparedStatement ps1 = conn.prepareStatement(q1);
+            PreparedStatement ps2 = conn.prepareStatement(q2);
+            for (String sec : sectionList) {
+                ps1.setString(1, sec);
+                ResultSet rs1 = ps1.executeQuery();
+                if (rs1.next()) {
+                    String course_id = rs1.getString("course_id");
+                    String day_time = rs1.getString("day_time");
+                    ps2.setString(1, course_id);
+                    ResultSet rs2 = ps2.executeQuery();
+                    String title = "";
+                    if (rs2.next()) title = rs2.getString("title");
+                    Map<String, Object> row = new HashMap<>();
+                    row.put("section_id", sec);
+                    row.put("course_id", course_id);
+                    row.put("title", title);
+                    row.put("day_time", day_time);
+                    list.add(row);
+                    rs2.close();
+                }
+
+                rs1.close();
+            }
+
+            ps1.close();
+            ps2.close();
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        return list;
+    }
+
 }

@@ -2,6 +2,8 @@ package database;
 
 import javax.swing.*;
 import java.sql.*;
+import java.util.HashMap;
+import java.util.Map;
 
 public class students {
     private Connection conn;
@@ -90,7 +92,31 @@ public class students {
             throw new RuntimeException(e);
         }
     }
+    public Map<String, Object> getProfileDetails(String userId) {
+        Map<String, Object> data = new HashMap<>();
 
+        String query = "SELECT user_id, roll_no, program, year FROM students WHERE user_id = ?";
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, userId);
+
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                data.put("user_id", rs.getString("user_id"));
+                data.put("roll_no", rs.getInt("roll_no"));
+                data.put("program", rs.getString("program"));
+                data.put("year", rs.getInt("year"));
+            }
+            rs.close();
+            pstmt.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return data;
+    }
 
 
 }
