@@ -27,7 +27,7 @@ public CourseList(){
 
     }
 
-//    adding the course into the the table courselist and initializing the current_capacity to be 0
+//    adding the course into the the table courselist and initializing the current_capacity to be 0....
     public boolean add(String code,String title,int credits) throws ClassNotFoundException {
         try {
             Erp_connector.buildConnection();

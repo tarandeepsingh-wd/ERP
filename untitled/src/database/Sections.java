@@ -74,7 +74,7 @@ public Sections(){
             return false;
         }
     }
-
+    
     //  Get details of a section..... object because there is mix of int and string
     public Map<String, Object> getSectionDetail(String sectionId) {
         String query = "SELECT * FROM sections WHERE section_id = ?";
