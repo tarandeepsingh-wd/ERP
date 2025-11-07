@@ -18,7 +18,7 @@ public class Iframe {
         public static JFrame giveFrame() {
             fm = new JFrame(user_id);
             cards = new JPanel(new CardLayout());
-            fm.setSize(700, 450);
+            fm.setSize(900, 550);
             fm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
             // Set window icon
@@ -99,7 +99,7 @@ public class Iframe {
             overlayPanel.setOpaque(true);
             overlayPanel.setBackground(new Color(255, 255, 255, 100)); // white with light transparency
             overlayPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); // padding
-            overlayPanel.setMaximumSize(new Dimension(220, Integer.MAX_VALUE)); // width slightly smaller than background
+            overlayPanel.setMaximumSize(new Dimension(250, Integer.MAX_VALUE)); // width slightly smaller than background
 
 
             // Create buttons
