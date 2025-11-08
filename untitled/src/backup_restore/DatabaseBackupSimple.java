@@ -6,7 +6,6 @@ import java.io.InputStreamReader;
 
 public class DatabaseBackupSimple {
 
-    // ====== BACKUP ======
     public static void backupDatabase(String dbName, String user, String password) {
         try {
 
@@ -40,7 +39,6 @@ public class DatabaseBackupSimple {
         }
     }
 
-    // ====== RESTORE ======
     public static void restoreDatabase(String dbName, String user, String password) {
         try {
             // Full path to mysql.exe (adjust if installed elsewhere)
@@ -76,27 +74,4 @@ public class DatabaseBackupSimple {
         }
     }
 
-    // ====== MAIN (Test Example) ======
-    public static void main(String[] args) {
-        String dbName = "erp";
-        String user = "root";
-        String password = "Taran1#1";
-
-        int choice = JOptionPane.showOptionDialog(null,
-                "Choose an action:",
-                "ERP Database Manager",
-                JOptionPane.DEFAULT_OPTION,
-                JOptionPane.INFORMATION_MESSAGE,
-                null,
-                new String[]{"Backup", "Restore", "Cancel"},
-                "Backup");
-
-        if (choice == 0) {
-            backupDatabase(dbName, user, password);
-        } else if (choice == 1) {
-            restoreDatabase(dbName, user, password);
-        } else {
-            JOptionPane.showMessageDialog(null, "Operation cancelled.");
-        }
-    }
 }
