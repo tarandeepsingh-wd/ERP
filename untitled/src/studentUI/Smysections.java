@@ -1,6 +1,7 @@
 package studentUI;
 import database.Enrollments;
 import database.Sections;
+import database.Setting;
 import database.students;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -82,9 +83,11 @@ public class Smysections extends Sframe{
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(fm, "Failed to load enrolled sections.", "Error", JOptionPane.ERROR_MESSAGE);
         }
-
+        Setting stg=new Setting();
+        boolean check= stg.isMaintenanceOn();
         // Drop button action
         btnDrop.addActionListener(e -> {
+            if(!check){
             students stud = new students();
             Enrollments enr = new Enrollments();
             boolean dropped = false;
@@ -112,6 +115,9 @@ public class Smysections extends Sframe{
 
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(fm, "Drop failed.", "Error", JOptionPane.ERROR_MESSAGE);
+            }}
+            else{
+                JOptionPane.showMessageDialog(fm,"Under Maintenance","Maintenance",JOptionPane.INFORMATION_MESSAGE);
             }
         });
 

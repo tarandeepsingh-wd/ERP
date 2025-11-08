@@ -88,7 +88,7 @@ public class Login_panel extends login_frame {
         JFrame frame = fr.fm;
 
         // ===== LOGIN LOGIC WITH ATTEMPT LIMIT AND COUNTDOWN =====
-        final int MAX_ATTEMPTS = 3;
+        final int MAX_ATTEMPTS = 5;
         final int LOCKOUT_TIME = 30; // in seconds
         final int[] attempts = {0};
         final Timer[] countdownTimer = {null};

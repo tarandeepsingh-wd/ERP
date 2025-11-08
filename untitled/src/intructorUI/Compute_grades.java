@@ -112,9 +112,11 @@ public class Compute_grades extends  Iframe{
                 });
             }
         });
-
+        Setting stg=new Setting();
+        boolean check=stg.isMaintenanceOn();
         // Save updated marks
         saveBtn.addActionListener(e -> {
+            if(!check){
             String sec = (String) sectionBox.getSelectedItem();
             String comp = (String) componentBox.getSelectedItem();
             Grades gd = new Grades();
@@ -139,17 +141,24 @@ public class Compute_grades extends  Iframe{
             else{
                 JOptionPane.showMessageDialog(fm,"NO student enrolled","No enrollment",JOptionPane.ERROR_MESSAGE);
             }
+            }else{
+                JOptionPane.showMessageDialog(fm,"Under Maintenance","Maintenance",JOptionPane.INFORMATION_MESSAGE);
+            }
         });
 
         calculate_grade.addActionListener(e->{
+            if(!check){
             String sec = (String) sectionBox.getSelectedItem();
             Grading gdg=new Grading();
-            boolean check=gdg.finalizeGrades(sec);
-            if(check==true){
+            boolean chec=gdg.finalizeGrades(sec);
+            if(chec==true){
                 JOptionPane.showMessageDialog(fm, "Grades Alloted","Grades",JOptionPane.INFORMATION_MESSAGE);
             }
             else{
                 JOptionPane.showMessageDialog(fm,"Error in uploading the grades","Grades",JOptionPane.ERROR_MESSAGE);
+            }
+            }else{
+                JOptionPane.showMessageDialog(fm,"Under Maintenance","Maintenance",JOptionPane.INFORMATION_MESSAGE);
             }
         });
         back.addActionListener(e->showPanel("allotgrades"));

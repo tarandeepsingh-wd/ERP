@@ -54,26 +54,33 @@ public class Sfinal extends Sframe{
         bottom.add(Back);
         bottom.add(CSV);
 
+        Setting stg =new Setting();
+        boolean maint=stg.isMaintenanceOn();
         CSV.addActionListener(e -> {
-            try {
-                students std = new students();
-                int rollNo = std.getRoll_no(Sframe.user_id);
+            if(!maint) {
+                try {
+                    students std = new students();
+                    int rollNo = std.getRoll_no(Sframe.user_id);
 
-                Grades gdd = new Grades();
-                Set<Map<String, Object>> content = gdd.getFinalGrades(roll_no);
-                String roll_no_str = String.valueOf(rollNo);
-                String fileName = roll_no_str+ ".csv";
-                FileWriter writer = new FileWriter(fileName);
-                writer.write("Roll No,Section ID,Course ID,Course Title,Credits,Grade\n");
-                for (Map<String, Object> row : data) {
-                    writer.write(rollNo + ","+ row.get("section_id") + "," + row.get("course_id") + "," + row.get("course_title") + "," + row.get("credits") + "," + row.get("grade") + "\n");
+                    Grades gdd = new Grades();
+                    Set<Map<String, Object>> content = gdd.getFinalGrades(roll_no);
+                    String roll_no_str = String.valueOf(rollNo);
+                    String fileName = roll_no_str + ".csv";
+                    FileWriter writer = new FileWriter(fileName);
+                    writer.write("Roll No,Section ID,Course ID,Course Title,Credits,Grade\n");
+                    for (Map<String, Object> row : data) {
+                        writer.write(rollNo + "," + row.get("section_id") + "," + row.get("course_id") + "," + row.get("course_title") + "," + row.get("credits") + "," + row.get("grade") + "\n");
+                    }
+                    writer.flush();
+                    writer.close();
+                    JOptionPane.showMessageDialog(null, "CSV file exported as " + fileName);
+                } catch (Exception ex) {
+                    System.out.println("Error while exporting transcript: " + ex.getMessage());
+                    JOptionPane.showMessageDialog(null, "Error exporting the file");
                 }
-                writer.flush();
-                writer.close();
-                JOptionPane.showMessageDialog(null, "CSV file exported as " + fileName);
-            } catch (Exception ex) {
-                System.out.println("Error while exporting transcript: " + ex.getMessage());
-                JOptionPane.showMessageDialog(null, "Error exporting the file");
+            }
+            else{
+                JOptionPane.showMessageDialog(fm,"Under Maintenance","Maintenance",JOptionPane.INFORMATION_MESSAGE);
             }
         });
         panel.add(bottom, BorderLayout.SOUTH);

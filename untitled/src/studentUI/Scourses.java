@@ -98,7 +98,10 @@ public class Scourses extends Sframe{
             }
         });
         // Submit selected courses
+        Setting stg= new Setting();
+        boolean maint=stg.isMaintenanceOn();
         btnSubmit.addActionListener(e -> {
+            if(!maint){
             List<String> selected = new ArrayList<>();
 
             for (int i = 0; i < table.getRowCount(); i++) {
@@ -146,6 +149,9 @@ public class Scourses extends Sframe{
                 }
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(fm, "Registration failed.", "Error", JOptionPane.ERROR_MESSAGE);
+            }}
+            else{
+                JOptionPane.showMessageDialog(fm,"Under Maintenance","Maintenance",JOptionPane.INFORMATION_MESSAGE);
             }
         });
 

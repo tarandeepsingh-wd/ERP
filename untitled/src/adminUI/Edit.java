@@ -130,19 +130,36 @@ public class Edit extends Aframe {
                 return;
             }
 
-            try {
-                int capacity = Integer.parseInt(capacityStr);
-                int year = Integer.parseInt(yearStr);
 
-                Sections sec = new Sections();
-                boolean updated = sec.updateSection(sectionId,instId,dayTime,room,capacity,sem,year);
+                try {
+                    int capacity = Integer.parseInt(capacityStr);
+                    int year = Integer.parseInt(yearStr);
+                    boolean capa = true;
+                    boolean ca = true;
 
-                if (updated) {
-                    JOptionPane.showMessageDialog(fm, "Section updated successfully", "Success", JOptionPane.INFORMATION_MESSAGE);
+                    if (capacity < 0) {
+                        capa = false;
+                        JOptionPane.showMessageDialog(fm, "Capacity cannot be negative", "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                    }
+
+                    if (year < 0) {
+                        ca = false;
+                        JOptionPane.showMessageDialog(fm, "Year cannot be negative", "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                    }
+
+                    if (capa && ca) {
+                        Sections sec = new Sections();
+                        boolean updated = sec.updateSection(sectionId, instId, dayTime, room, capacity, sem, year);
+
+                        if (updated) {
+                            JOptionPane.showMessageDialog(fm, "Section updated successfully", "Success", JOptionPane.INFORMATION_MESSAGE);
+                        }
+                    }
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(fm, "Invalid number in capacity or year field", "Error", JOptionPane.ERROR_MESSAGE);
                 }
-            } catch (Exception ex) {
-                JOptionPane.showMessageDialog(fm, "Invalid number in capacity or year field", "Error", JOptionPane.ERROR_MESSAGE);
-            }
+
+
         });
 
         btnBack.addActionListener(e -> showPanel("acad_option"));

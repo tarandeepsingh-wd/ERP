@@ -79,10 +79,7 @@ public class Sgrades extends Sframe {
 
             if (details == null || details.isEmpty()) {
                 lblGrade.setText("Total Grade: Not Available");
-                JOptionPane.showMessageDialog(fm,
-                        "Marks not yet uploaded for this section.",
-                        "No Data",
-                        JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(fm, "Marks not yet uploaded for this section.", "No Data", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 

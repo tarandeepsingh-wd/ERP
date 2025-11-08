@@ -96,22 +96,38 @@ public class Add_Section extends Aframe {
             try {
                 int capacity = Integer.parseInt(capacityStr);
                 int year = Integer.parseInt(yearStr);
+                boolean capa = true;
+                boolean ca = true;
 
-                Sections SEC=new Sections();
-                boolean ch = SEC.addSection(sectionId,courseId,instId,dayTime,room,capacity,sem,year);
+                if (capacity < 0) {
+                    capa = false;
+                    JOptionPane.showMessageDialog(fm, "Capacity cannot be negative", "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                }
 
-                if (ch) {
-                    JOptionPane.showMessageDialog(fm, "Section added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-                    txtSecId.setText("");
-                    txtRoom.setText("");
-                    txtCapacity.setText("");
-                    txtDay.setText("");
-                    txtSem.setText("");
-                    txtYear.setText("");
+                if (year < 0) {
+                    ca = false;
+                    JOptionPane.showMessageDialog(fm, "Year cannot be negative", "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                }
+
+                if (capa && ca) {
+                    Sections SEC = new Sections();
+                    boolean ch = SEC.addSection(sectionId, courseId, instId, dayTime, room, capacity, sem, year);
+
+                    if (ch) {
+                        JOptionPane.showMessageDialog(fm, "Section added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                        txtSecId.setText("");
+                        txtRoom.setText("");
+                        txtCapacity.setText("");
+                        txtDay.setText("");
+                        txtSem.setText("");
+                        txtYear.setText("");
+                    }
                 }
             } catch (Exception ex) {
-                JOptionPane.showMessageDialog(fm, "Invalid input. Check numeric fields.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(fm, "Invalid input. Please check numeric fields.", "Error", JOptionPane.ERROR_MESSAGE);
             }
+
+
         });
 
         btnBack.addActionListener(e -> showPanel("acad_option"));

@@ -62,6 +62,9 @@ public class Add_Compo extends Iframe{
 
         back.addActionListener(e->showPanel("allotgrades"));
         set_compo.addActionListener(e->{
+            Setting stg=new Setting();
+            boolean maintain= stg.isMaintenanceOn();
+            if(!maintain){
             String section_id=(String) sections.getSelectedItem();
             String get_component=(String) component_set.getText().trim();
             String max_mark_str=(String)max_marks.getText().trim();
@@ -81,6 +84,9 @@ public class Add_Compo extends Iframe{
             }
             else{
                 JOptionPane.showMessageDialog(fm, "Error in adding the component", "Fail", JOptionPane.INFORMATION_MESSAGE);
+            }
+            }else{
+                JOptionPane.showMessageDialog(fm,"Under Maintenance","Maintenance",JOptionPane.INFORMATION_MESSAGE);
             }
 
         });
