@@ -18,19 +18,23 @@ public class Acad_option extends Aframe{
             gbc.anchor = GridBagConstraints.CENTER;
             gbc.gridx = 0;
 
-            JButton add_course = new JButton("Add Course");
+            JButton add_course = new JButton("Course");
+            add_course.setPreferredSize(new Dimension(125,25));
             gbc.gridy = 0;
             buttonsPanel.add(add_course, gbc);
 
-            JButton add_sec = new JButton("Add Sections");
+            JButton add_sec = new JButton("Sections");
+            add_sec.setPreferredSize(new Dimension(125,25));
             gbc.gridy = 1;
             buttonsPanel.add(add_sec, gbc);
 
             JButton add_change = new JButton("Edit Section");
+            add_change.setPreferredSize(new Dimension(125,25));
             gbc.gridy = 2;
             buttonsPanel.add(add_change, gbc);
 
             JButton add_date = new JButton("Set ADD/DROP");
+            add_date.setPreferredSize(new Dimension(125,25));
             gbc.gridy = 3;
             buttonsPanel.add(add_date, gbc);
 

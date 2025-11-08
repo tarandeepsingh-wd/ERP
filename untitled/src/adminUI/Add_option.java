@@ -23,14 +23,17 @@ public class Add_option extends Aframe {
             gbc.gridx = 0;
 
             JButton add_user = new JButton("Add Student");
+            add_user.setPreferredSize(new Dimension(125,25));
             gbc.gridy = 0;
             buttonsPanel.add(add_user, gbc);
 
             JButton add_inst = new JButton("Add Instructor");
+            add_inst.setPreferredSize(new Dimension(125,25));
             gbc.gridy = 1;
             buttonsPanel.add(add_inst, gbc);
 
             JButton add_admin = new JButton("Add Admin");
+            add_admin.setPreferredSize(new Dimension(125,25));
             gbc.gridy = 2;
             buttonsPanel.add(add_admin, gbc);
 

@@ -3,7 +3,9 @@ package database;
 import javax.swing.*;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class CourseList extends Erp_connector {
     private Connection conn;
@@ -54,6 +56,36 @@ public CourseList(){
 
         }
     }
+
+    public List<Map<String, Object>> getAllCoursesDetails() {
+        List<Map<String, Object>> courseList = new ArrayList<>();
+        String query = "SELECT * FROM courselist";
+
+        try {
+            Erp_connector.buildConnection();
+            conn = Erp_connector.connect;
+            PreparedStatement ps = conn.prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Map<String, Object> courseData = new HashMap<>();
+                courseData.put("course_id",rs.getString("code"));
+                courseData.put("title",rs.getString("title"));
+                courseData.put("credits",rs.getString("credits"));
+                courseList.add(courseData);
+            }
+
+            rs.close();
+            ps.close();
+
+        } catch (ClassNotFoundException | SQLException e) {
+            e.printStackTrace();
+        }
+
+        return courseList;
+    }
+
+
 
 //    increasing the s current_capacity is less than max capacity
     public boolean add_student(String code,String section_id){
