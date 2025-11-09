@@ -3,6 +3,7 @@ import database.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.io.File;
 import java.util.List;
 import java.util.Map;
 
@@ -62,10 +63,12 @@ public class Compute_grades extends  Iframe{
         JButton saveBtn = new JButton("Save Grades");
         JButton back=new JButton("Back");
         JButton calculate_grade=new JButton("Compute grade");
+        JButton export_csv=new JButton("Export CSV");
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         bottom.add(back);
         bottom.add(saveBtn);
         bottom.add(calculate_grade);
+        bottom.add(export_csv);
         allPanel.add(bottom, BorderLayout.SOUTH);
 
         cards.add(allPanel, "computegrades");
@@ -159,6 +162,24 @@ public class Compute_grades extends  Iframe{
             }
             }else{
                 JOptionPane.showMessageDialog(fm,"Under Maintenance","Maintenance",JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
+        export_csv.addActionListener(e->{
+            String sec= (String) sectionBox.getSelectedItem();
+            String compo=(String) componentBox.getSelectedItem();
+
+            if (sec == null || sec.isEmpty() || compo == null || compo.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Please select both section and component", "Select both", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+
+            Csv_ie csv_ex=new Csv_ie();
+            File file = new File(sec+"_"+compo+".csv");
+            boolean exp=csv_ex.getcsv( file,sec,compo);
+            if (exp) {
+                JOptionPane.showMessageDialog(null, "CSV Exported Successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(null, "Error exporting CSV!", "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
         back.addActionListener(e->showPanel("allotgrades"));

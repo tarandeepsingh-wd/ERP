@@ -33,6 +33,7 @@ public class Iframe {
                   Add_Compo.compo();
                   Dasboard.statsPanel();
                   Profile.profilePanel();
+                  IE.IE();
 //                Add_option.add();
 //                Add_Stud.addStudentPanel();
 //                Add_Admin.addAdminPanel();
@@ -153,6 +154,7 @@ public class Iframe {
                 showPanel("stats");
             });
             btnviewprofile.addActionListener(e->showPanel("profile"));
+            btncsv.addActionListener(e->showPanel("IE"));
         }
 
 
