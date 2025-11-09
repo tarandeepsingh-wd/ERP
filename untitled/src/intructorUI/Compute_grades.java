@@ -9,26 +9,18 @@ import java.util.Map;
 
 public class Compute_grades extends  Iframe{
     public static void allotGradesPanel() {
-
         JPanel allPanel = new JPanel(new BorderLayout());
         allPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-
         JLabel title = new JLabel("Allot Grades", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
-//        allPanel.add(title, BorderLayout.NORTH);
-
-        // Top controls
         JPanel topPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
-
         Instructor inst = new Instructor();
         List<String> getSections = inst.getSection(Iframe.user_id);
         JComboBox<String> sectionBox = new JComboBox<>(getSections.toArray(new String[0]));
-
         JComboBox<String> componentBox = new JComboBox<>();
         JButton fetchBtn = new JButton("Fetch Students");
-
         gbc.gridx = 0; gbc.gridy = 0;
         topPanel.add(title);
         gbc.gridx = 0; gbc.gridy = 1;
@@ -43,10 +35,7 @@ public class Compute_grades extends  Iframe{
 
         gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 2;
         topPanel.add(fetchBtn, gbc);
-
         allPanel.add(topPanel, BorderLayout.NORTH);
-
-        // Table section
         String[] colNames = {"Roll No", "Marks", "Max Marks", "Weightage"};
         DefaultTableModel tableModel = new DefaultTableModel(colNames, 0) {
             @Override
@@ -55,11 +44,8 @@ public class Compute_grades extends  Iframe{
             }
         };
         JTable table = new JTable(tableModel);
-
         JScrollPane tableScroll = new JScrollPane(table);
-
         allPanel.add(tableScroll, BorderLayout.CENTER);
-
         JButton saveBtn = new JButton("Save Grades");
         JButton back=new JButton("Back");
         JButton calculate_grade=new JButton("Compute grade");
@@ -70,11 +56,7 @@ public class Compute_grades extends  Iframe{
         bottom.add(calculate_grade);
         bottom.add(export_csv);
         allPanel.add(bottom, BorderLayout.SOUTH);
-
         cards.add(allPanel, "computegrades");
-
-
-        // Load components on section change
         sectionBox.addActionListener(e -> {
             componentBox.removeAllItems();
             Grades gd = new Grades();
@@ -88,7 +70,6 @@ public class Compute_grades extends  Iframe{
 
 
         boolean ch_1=true;
-        // Fetch grades table contents
         fetchBtn.addActionListener(e -> {
             String sec = (String) sectionBox.getSelectedItem();
             String comp = (String) componentBox.getSelectedItem();

@@ -9,7 +9,6 @@ public class Aframe {
     protected static JPanel cards;
     protected static JFrame fm;
     protected static String user_id;
-
     public void set_user_id(String id){
         user_id=id;
     }
@@ -20,12 +19,8 @@ public class Aframe {
         fm.setSize(900, 550);
         fm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Set window icon
         ImageIcon icon = new ImageIcon("admin.png");
         fm.setIconImage(icon.getImage());
-
-        // Add sample content
-//        cards.add(new JLabel("Welcome, " + user_id, SwingConstants.CENTER), "home");\
         try {
             Dashboard.addDashboardPanel();
             Add_option.add();
@@ -47,7 +42,7 @@ public class Aframe {
 
         cards.setVisible(true);
         fm.add(cards);
-        fm.setLocationRelativeTo(null); // center on screen
+        fm.setLocationRelativeTo(null);
         fm.setVisible(true);
 
         return fm;
@@ -66,18 +61,13 @@ public class Aframe {
         welcome.setFont(new Font("Arial", Font.BOLD, 20));
         homePanel.add(welcome, BorderLayout.CENTER);
         cards.add(homePanel, "home");
-
-        // Show home panel by default
         showPanel("home");
     }
 
 
     public static void leftPanel() {
-        // Load background image
         ImageIcon icon = new ImageIcon("back.jpg"); // replace with your path
         Image bgImage = icon.getImage();
-
-        // Background panel
         JPanel backgroundPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -87,17 +77,12 @@ public class Aframe {
         };
         backgroundPanel.setLayout(new GridBagLayout()); // To center overlay panel
         backgroundPanel.setPreferredSize(new Dimension(250, 450));
-
-        // Transparent overlay panel for buttons
         JPanel overlayPanel = new JPanel();
         overlayPanel.setLayout(new BoxLayout(overlayPanel, BoxLayout.Y_AXIS));
         overlayPanel.setOpaque(true);
         overlayPanel.setBackground(new Color(255, 255, 255, 100)); // white with light transparency
         overlayPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); // padding
         overlayPanel.setMaximumSize(new Dimension(250, Integer.MAX_VALUE)); // width slightly smaller than background
-
-
-        // Create buttons
         JButton btnDashboard = new JButton("Dashboard");
         JButton btnAddCourse = new JButton("Academic Mgmt");
         JButton btnAddUser = new JButton("User Management");
@@ -108,23 +93,16 @@ public class Aframe {
         JButton[] buttons = {btnViewStudents, btnDashboard, btnAddCourse, btnAddUser, btnMaintenance, btnLogout};
         for (JButton btn : buttons) {
             btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-            btn.setMaximumSize(new Dimension(150, 30)); // fixed size for consistency
+            btn.setMaximumSize(new Dimension(150, 30));
             overlayPanel.add(btn);
-            overlayPanel.add(Box.createVerticalStrut(20)); // spacing between buttons
+            overlayPanel.add(Box.createVerticalStrut(20));
         }
 
-        // Flexible space before logout
         overlayPanel.add(Box.createVerticalGlue());
         overlayPanel.add(btnLogout);
-
-        // Add overlay to background panel
         backgroundPanel.add(overlayPanel);
-
-        // Add background panel to frame
         fm.add(backgroundPanel, BorderLayout.WEST);
         fm.add(cards, BorderLayout.CENTER);
-
-        // Example action listeners
         btnDashboard.addActionListener(e -> {
             try {
                 Dashboard.addDashboardPanel();

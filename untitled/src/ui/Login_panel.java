@@ -15,9 +15,7 @@ public class Login_panel extends login_frame {
 
     public void add_login_panel() {
         login_frame fr = new login_frame();
-        login_frame.giveFrame();  // initializes fm and cards
-
-        // === Background Image ===
+        login_frame.giveFrame();
         ImageIcon bgIcon = new ImageIcon("background.jpg");
         Image bgImage = bgIcon.getImage();
 
@@ -25,13 +23,9 @@ public class Login_panel extends login_frame {
         login_panel.setBackground(new Color(255, 255, 255, 180));
         login_panel.setOpaque(false);
         login_panel.setPreferredSize(new Dimension(420, 320));
-
-        // === Add login components ===
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(8, 8, 8, 8);
         gbc.fill = GridBagConstraints.HORIZONTAL;
-
-        // Title
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
@@ -39,42 +33,31 @@ public class Login_panel extends login_frame {
         title.setFont(new Font("Arial", Font.BOLD, 22));
         login_panel.add(title, gbc);
 
-        // Email
         gbc.gridy = 1;
         gbc.gridwidth = 1;
         gbc.gridx = 0;
         login_panel.add(new JLabel("Email:"), gbc);
-
         gbc.gridx = 1;
         JTextField email = new JTextField(12);
         login_panel.add(email, gbc);
-
-        // Password
         gbc.gridy = 2;
         gbc.gridx = 0;
         login_panel.add(new JLabel("Password:"), gbc);
-
         gbc.gridx = 1;
         JPasswordField pass = new JPasswordField(12);
         login_panel.add(pass, gbc);
-
-        // Login button
         gbc.gridy = 4;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
         gbc.anchor = GridBagConstraints.CENTER;
         JButton login_button = new JButton("Login");
         login_panel.add(login_button, gbc);
-
-        // Change password button
         gbc.gridy = 5;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
         gbc.anchor = GridBagConstraints.CENTER;
         JButton change_password = new JButton("Change Password");
         login_panel.add(change_password, gbc);
-
-        // Countdown label (hidden by default)
         gbc.gridy = 6;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
@@ -83,23 +66,17 @@ public class Login_panel extends login_frame {
         countdownLabel.setFont(new Font("Arial", Font.PLAIN, 14));
         login_panel.add(countdownLabel, gbc);
         countdownLabel.setVisible(false);
-
-        // === Add login panel to frame ===
         JFrame frame = fr.fm;
-
-        // ===== LOGIN LOGIC WITH ATTEMPT LIMIT AND COUNTDOWN =====
         final int MAX_ATTEMPTS = 5;
         final int LOCKOUT_TIME = 30; // in seconds
         final int[] attempts = {0};
         final Timer[] countdownTimer = {null};
-
         login_button.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (attempts[0] >= MAX_ATTEMPTS) {
                     JOptionPane.showMessageDialog(frame, "Login temporarily disabled!");
                     return;
                 }
-
                 String email_check = email.getText().trim();
                 String pass_check = new String(pass.getPassword());
                 Ch_Login chl = new Ch_Login(email_check, pass_check);
@@ -108,7 +85,6 @@ public class Login_panel extends login_frame {
                     JOptionPane.showMessageDialog(frame, "Please enter both email and password.");
                     return;
                 }
-
                 try {
                     if (chl.chl()) {
                         JOptionPane.showMessageDialog(frame, "Login successful!");
@@ -153,8 +129,6 @@ public class Login_panel extends login_frame {
                 }
             }
         });
-
-        // === Change Password Button Logic ===
         change_password.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -164,8 +138,6 @@ public class Login_panel extends login_frame {
                 showPanel("change_password");
             }
         });
-
-        // === Final Frame Setup ===
         fm.add(fr.cards);
         cards.add(login_panel, "login_page");
 
@@ -176,7 +148,4 @@ public class Login_panel extends login_frame {
         login_pan = login_panel;
     }
 
-    public JPanel getLogin_pan() {
-        return login_pan;
-    }
 }

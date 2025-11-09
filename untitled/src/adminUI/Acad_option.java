@@ -7,11 +7,9 @@ import java.sql.SQLException;
 public class Acad_option extends Aframe{
 
         public static void add() {
-            // Parent panel with BorderLayout
             JPanel adder = new JPanel(new BorderLayout());
             adder.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
 
-            // Center panel for main buttons
             JPanel buttonsPanel = new JPanel(new GridBagLayout());
             GridBagConstraints gbc = new GridBagConstraints();
             gbc.insets = new Insets(20, 20, 20, 20);
@@ -40,13 +38,12 @@ public class Acad_option extends Aframe{
 
             adder.add(buttonsPanel, BorderLayout.CENTER);
 
-            // Bottom panel for Back button
             JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
             JButton btnBack = new JButton("Back");
             bottomPanel.add(btnBack);
             adder.add(bottomPanel, BorderLayout.SOUTH);
 
-            // Button actions
+
             btnBack.addActionListener(e -> Aframe.showPanel("home"));
             add_course.addActionListener(e -> Aframe.showPanel("add_course"));
             add_sec.addActionListener(e ->{
@@ -62,7 +59,6 @@ public class Acad_option extends Aframe{
                 showPanel("setdate");
             });
 
-            // Add to cards layout
             cards.add(adder, "acad_option");
         }
 

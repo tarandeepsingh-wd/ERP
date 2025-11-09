@@ -11,14 +11,14 @@ public class Add_Stud extends Aframe {
     public static void addStudentPanel() {
         JPanel addStudentPanel = new JPanel();
         addStudentPanel.setLayout(new BorderLayout());
-//        addStudentPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
         addStudentPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-        // Title
+
         JLabel title = new JLabel("Add New Student", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
         addStudentPanel.add(title, BorderLayout.NORTH);
 
-        // Form panel in center
+
         JPanel formPanel = new JPanel();
         formPanel.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -69,7 +69,6 @@ public class Add_Stud extends Aframe {
 
         addStudentPanel.add(formPanel, BorderLayout.CENTER);
 
-        // Bottom panel for buttons
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton btnSubmit = new JButton("Add Student");
         JButton btnBack = new JButton("Back");
@@ -78,7 +77,6 @@ public class Add_Stud extends Aframe {
 
         addStudentPanel.add(bottomPanel, BorderLayout.SOUTH);
 
-        // Submit button action
         btnSubmit.addActionListener(e -> {
             String email = txtEmail.getText().trim();
             String pass = new String(txtPass.getPassword());
@@ -102,7 +100,7 @@ public class Add_Stud extends Aframe {
             } catch (SQLException ex) {
                 throw new RuntimeException(ex);
             }
-            // Clear fields
+
             txtEmail.setText("");
             txtPass.setText("");
             txtRoll.setText("");
@@ -110,10 +108,10 @@ public class Add_Stud extends Aframe {
             txtYear.setText("");
         });
 
-        // Back button action
+
         btnBack.addActionListener(e -> Aframe.showPanel("add_option")); // Go back to home/dashboard
 
-        // Add panel to CardLayout
+
         cards.add(addStudentPanel, "addStudent");
     }
 }

@@ -20,7 +20,6 @@ public class Profile extends Iframe {
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.anchor = GridBagConstraints.WEST;
 
-        // Fetch Instructor details
         Instructor inst = new Instructor();
         Map<String, Object> data = inst.getInstructorInfo(Iframe.user_id);
 

@@ -5,14 +5,12 @@ import java.awt.*;
 import java.util.List;
 
 public class Add_Compo extends Iframe{
-
     public static void compo(){
      JPanel component= new JPanel(new BorderLayout());
      component.setBorder(BorderFactory.createLineBorder(Color.BLACK,2));
      JLabel title=new JLabel("Add Component",SwingConstants.CENTER);
      title.setFont(new Font("Arial",Font.BOLD,20));
      component.add(title,BorderLayout.NORTH);
-
      JPanel set_component=new JPanel(new GridBagLayout());
      GridBagConstraints gbc=new GridBagConstraints();
      gbc.insets= new Insets(20,20,20,20);
@@ -51,8 +49,6 @@ public class Add_Compo extends Iframe{
         set_component.add(wt,gbc);
         gbc.gridx=1;
         set_component.add(weightage,gbc);
-
-
         JPanel Bottom=new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton back=new JButton("Back");
         JButton set_compo=new JButton("Set Component");
@@ -92,9 +88,6 @@ public class Add_Compo extends Iframe{
         });
         component.add(set_component,BorderLayout.CENTER);
         component.add(Bottom,BorderLayout.SOUTH);
-
         cards.add(component,"addcompo");
-
-
     }
 }

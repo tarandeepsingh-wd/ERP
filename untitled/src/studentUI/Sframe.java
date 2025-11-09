@@ -9,22 +9,17 @@ public class Sframe {
     protected static JFrame fm;
     protected static String user_id;
 
-
     public void set_user_id(String id){
         user_id=id;
     }
-
     public static JFrame giveFrame() {
         fm = new JFrame(user_id);
         cards = new JPanel(new CardLayout());
         fm.setSize(900, 550);
         fm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Set window icon
         ImageIcon icon = new ImageIcon("student.png");
         fm.setIconImage(icon.getImage());
-
-        // Add sample content
 //        cards.add(new JLabel("Welcome, " + user_id, SwingConstants.CENTER), "home");\
         Scourses.courses();
         Scourses.courses();
@@ -68,18 +63,13 @@ public class Sframe {
         welcome.setFont(new Font("Arial", Font.BOLD, 20));
         homePanel.add(welcome, BorderLayout.CENTER);
         cards.add(homePanel, "home");
-
-        // Show home panel by default
         showPanel("home");
     }
-
-
     public static void leftPanel() {
-        // Load background image
+
         ImageIcon icon = new ImageIcon("back.jpg"); // replace with your path
         Image bgImage = icon.getImage();
 
-        // Background panel
         JPanel backgroundPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -90,16 +80,13 @@ public class Sframe {
         backgroundPanel.setLayout(new GridBagLayout()); // To center overlay panel
         backgroundPanel.setPreferredSize(new Dimension(250, 450));
 
-        // Transparent overlay panel for buttons
         JPanel overlayPanel = new JPanel();
         overlayPanel.setLayout(new BoxLayout(overlayPanel, BoxLayout.Y_AXIS));
         overlayPanel.setOpaque(true);
-        overlayPanel.setBackground(new Color(255, 255, 255, 100)); // white with light transparency
-        overlayPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); // padding
-        overlayPanel.setMaximumSize(new Dimension(250, Integer.MAX_VALUE)); // width slightly smaller than background
+        overlayPanel.setBackground(new Color(255, 255, 255, 100));
+        overlayPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        overlayPanel.setMaximumSize(new Dimension(250, Integer.MAX_VALUE));
 
-
-        // Create buttons
         JButton btncourses = new JButton("Courses");
         JButton btnmysection = new JButton("My Section");
         JButton btntt = new JButton("Time Table");
@@ -110,23 +97,19 @@ public class Sframe {
         JButton[] buttons = {btnprofile, btncourses, btnmysection, btntt, btngrade, btnLogout};
         for (JButton btn : buttons) {
             btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-            btn.setMaximumSize(new Dimension(225, 50)); // fixed size for consistency
+            btn.setMaximumSize(new Dimension(225, 50));
             overlayPanel.add(btn);
-            overlayPanel.add(Box.createVerticalStrut(20)); // spacing between buttons
+            overlayPanel.add(Box.createVerticalStrut(20));
         }
 
-        // Flexible space before logout
         overlayPanel.add(Box.createVerticalGlue());
         overlayPanel.add(btnLogout);
 
-        // Add overlay to background panel
         backgroundPanel.add(overlayPanel);
 
-        // Add background panel to frame
         fm.add(backgroundPanel, BorderLayout.WEST);
         fm.add(cards, BorderLayout.CENTER);
 
-        // Example action listeners
 //        btnDashboard.addActionListener(e -> {
 //            try {
 //                Dashboard.addDashboardPanel();
@@ -170,8 +153,5 @@ public class Sframe {
             Sprofile.profileUI();
             showPanel("profile");
         });
-
-
-
     }
 }

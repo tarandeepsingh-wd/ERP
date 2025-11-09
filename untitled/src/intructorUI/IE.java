@@ -17,7 +17,7 @@ public class IE {
         panel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
 
         JPanel top = new JPanel();
-        JLabel title = new JLabel("Import / Export", SwingConstants.CENTER);
+        JLabel title = new JLabel("Import", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
         top.add(title);
         panel.add(top, BorderLayout.NORTH);

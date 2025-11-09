@@ -15,8 +15,6 @@ public class Maintenance_mode extends Aframe {
         JLabel title = new JLabel("System Maintenance Mode", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
         panel.add(title, BorderLayout.NORTH);
-
-        // ===== Center Section =====
         JPanel centerPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
@@ -34,8 +32,6 @@ public class Maintenance_mode extends Aframe {
 
         gbc.gridx = 1;
         centerPanel.add(toggle, gbc);
-
-        // === Add Backup and Restore Buttons ===
         JButton btnBackup = new JButton("Backup Database");
         JButton btnRestore = new JButton("Restore Database");
 
@@ -45,18 +41,13 @@ public class Maintenance_mode extends Aframe {
 
         gbc.gridx = 1;
         centerPanel.add(btnRestore, gbc);
-
         panel.add(centerPanel, BorderLayout.CENTER);
-
-        // ===== Bottom Section =====
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton btnSave = new JButton("Save");
         JButton btnBack = new JButton("Back");
         bottomPanel.add(btnBack);
         bottomPanel.add(btnSave);
         panel.add(bottomPanel, BorderLayout.SOUTH);
-
-        // ===== Action Listeners =====
         toggle.addActionListener(e -> {
             toggle.setText(toggle.isSelected() ? "ON" : "OFF");
         });
@@ -74,15 +65,12 @@ public class Maintenance_mode extends Aframe {
             }
         });
 
-        // === Backup button ===
         btnBackup.addActionListener(e -> {
             String dbName = "erp";
             String user = "root";
             String password = "Taran1#1";
             DatabaseBackupSimple.backupDatabase(dbName, user, password);
         });
-
-        // === Restore button ===
         btnRestore.addActionListener(e -> {
             String dbName = "erp";
             String user = "root";
@@ -91,8 +79,6 @@ public class Maintenance_mode extends Aframe {
         });
 
         btnBack.addActionListener(e -> showPanel("home"));
-
-        // Add to CardLayout
         cards.add(panel, "maintenancemode");
     }
 }

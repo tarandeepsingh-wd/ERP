@@ -79,11 +79,8 @@ public class Iframe {
 
 
         public static void leftPanel() {
-            // Load background image
             ImageIcon icon = new ImageIcon("back.jpg"); // replace with your path
             Image bgImage = icon.getImage();
-
-            // Background panel
             JPanel backgroundPanel = new JPanel() {
                 @Override
                 protected void paintComponent(Graphics g) {
@@ -93,17 +90,12 @@ public class Iframe {
             };
             backgroundPanel.setLayout(new GridBagLayout()); // To center overlay panel
             backgroundPanel.setPreferredSize(new Dimension(250, 450));
-
-            // Transparent overlay panel for buttons
             JPanel overlayPanel = new JPanel();
             overlayPanel.setLayout(new BoxLayout(overlayPanel, BoxLayout.Y_AXIS));
             overlayPanel.setOpaque(true);
             overlayPanel.setBackground(new Color(255, 255, 255, 100)); // white with light transparency
             overlayPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); // padding
             overlayPanel.setMaximumSize(new Dimension(250, Integer.MAX_VALUE)); // width slightly smaller than background
-
-
-            // Create buttons
             JButton btnDashboard = new JButton("Dashboard");
             JButton btnmysections = new JButton("My Sections");
             JButton btncsv = new JButton("Import Grades");
@@ -119,18 +111,14 @@ public class Iframe {
                 overlayPanel.add(Box.createVerticalStrut(20)); // spacing between buttons
             }
 
-            // Flexible space before logout
             overlayPanel.add(Box.createVerticalGlue());
             overlayPanel.add(btnLogout);
 
-            // Add overlay to background panel
             backgroundPanel.add(overlayPanel);
 
-            // Add background panel to frame
             fm.add(backgroundPanel, BorderLayout.WEST);
             fm.add(cards, BorderLayout.CENTER);
 
-            // Example action listeners
             btnmysections.addActionListener(e -> {
                 My_sections.mysec();
                 showPanel("mysections");

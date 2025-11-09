@@ -10,14 +10,12 @@ public class Add_Admin extends Aframe {
     public static void addAdminPanel() {
         JPanel addStudentPanel = new JPanel();
         addStudentPanel.setLayout(new BorderLayout());
-//        addStudentPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         addStudentPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-        // Title
+
         JLabel title = new JLabel("Add New Admin", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
         addStudentPanel.add(title, BorderLayout.NORTH);
 
-        // Form panel in center
         JPanel formPanel = new JPanel();
         formPanel.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -63,8 +61,6 @@ public class Add_Admin extends Aframe {
         bottomPanel.add(btnSubmit);
 
         addStudentPanel.add(bottomPanel, BorderLayout.SOUTH);
-
-        // Submit button action
         btnSubmit.addActionListener(e -> {
             String email = txtEmail.getText().trim();
             String pass = new String(txtPass.getPassword());
@@ -84,16 +80,14 @@ public class Add_Admin extends Aframe {
             } catch (SQLException ex) {
                 throw new RuntimeException(ex);
             }
-            // Clear fields
+
             txtEmail.setText("");
             txtPass.setText("");
             txtName.setText("");
         });
 
-        // Back button action
         btnBack.addActionListener(e -> Aframe.showPanel("add_option")); // Go back to home/dashboard
 
-        // Add panel to CardLayout
         cards.add(addStudentPanel, "addAdmin");
     }
 

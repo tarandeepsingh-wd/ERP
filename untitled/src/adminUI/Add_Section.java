@@ -31,17 +31,11 @@ public class Add_Section extends Aframe {
         };
         sectionTable = new JTable(model);
         sectionTable.setFillsViewportHeight(true);
-
         JScrollPane scrollPane = new JScrollPane(sectionTable);
         panel.add(scrollPane, BorderLayout.CENTER);
-
-        // Load sections from DB
         loadSections();
-
-        // ---------- BOTTOM PANEL ----------
         JPanel bottomPanel = new JPanel(new BorderLayout());
 
-        // Left: Add Section button
         JButton btnAdd = new JButton("Add Section");
         btnAdd.setFont(new Font("Arial", Font.BOLD, 14));
         btnAdd.addActionListener(e -> openAddSectionForm());
@@ -49,7 +43,6 @@ public class Add_Section extends Aframe {
         JPanel leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         leftPanel.add(btnAdd);
 
-        // Right: Back button
         JButton btnBack = new JButton("Back");
         btnBack.addActionListener(e -> showPanel("acad_option"));
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -62,13 +55,9 @@ public class Add_Section extends Aframe {
 
         cards.add(panel, "addsection");
     }
-
-    // ---------- LOAD SECTIONS FROM DATABASE ----------
     private static void loadSections() {
         model.setRowCount(0);
         Sections sec = new Sections();
-
-        // Suppose getAllSections() returns List<Map<String, Object>>
         java.util.List<Map<String, Object>> list = sec.getAllSections();
 
         for (Map<String, Object> row : list) {
@@ -84,7 +73,6 @@ public class Add_Section extends Aframe {
             });
         }
     }
-
 
     private static void openAddSectionForm() {
         JFrame frame = new JFrame("Add New Section");

@@ -51,8 +51,6 @@ public class Set_date extends Aframe{
         bottomPanel.add(btnBack);
         bottomPanel.add(btnSave);
         panel.add(bottomPanel, BorderLayout.SOUTH);
-
-        // Save button event
         btnSave.addActionListener(e -> {
             String addDate = txtAddDate.getText().trim();
             String dropDate = txtDropDate.getText().trim();

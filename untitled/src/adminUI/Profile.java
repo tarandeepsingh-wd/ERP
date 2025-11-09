@@ -9,7 +9,6 @@ import java.util.Set;
 public class Profile extends Aframe {
 
     public static void profile() {
-
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
@@ -27,8 +26,6 @@ public class Profile extends Aframe {
 
         JLabel lblName = new JLabel("Name:");
         lblName.setFont(new Font("Arial", Font.PLAIN, 16));
-
-        // Fetch admin name from DB
         String adminName = "Admin"; // fallback
         try {
             Admin ad=new Admin();
@@ -50,8 +47,6 @@ public class Profile extends Aframe {
         gbc.gridx = 1; infoPanel.add(txtName, gbc);
 
         panel.add(infoPanel, BorderLayout.CENTER);
-
-        // Bottom Buttons
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton btnBack = new JButton("Back");
         bottomPanel.add(btnBack);

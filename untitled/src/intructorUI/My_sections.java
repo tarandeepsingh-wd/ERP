@@ -18,8 +18,6 @@ public class My_sections extends Iframe{
         JPanel mySectionPanel = new JPanel(new BorderLayout());
         mySectionPanel.setBorder(BorderFactory.createLineBorder(Color.black, 2));
 
-
-        // Top panel for selecting semester
         JPanel top = new JPanel();
         JLabel lblSem = new JLabel("Select Semester");
 
@@ -35,7 +33,6 @@ public class My_sections extends Iframe{
 
         mySectionPanel.add(top, BorderLayout.NORTH);
 
-        // Center panel for table
         String[] columns = {"Section ID", "Course", "Room", "Day_Time", "Capacity", "Year"};
 
         DefaultTableModel model = new DefaultTableModel(columns, 0) {
@@ -48,29 +45,22 @@ public class My_sections extends Iframe{
         JTable table = new JTable(model);
         JScrollPane scrollPane = new JScrollPane(table);
         mySectionPanel.add(scrollPane, BorderLayout.CENTER);
-
-        // Bottom panel with Back button
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton back = new JButton("Back");
         bottom.add(back);
 
         mySectionPanel.add(bottom, BorderLayout.SOUTH);
-
-        // Action for Fetch button
         btnFetch.addActionListener(e -> {
             String semester = (String) cmbSem.getSelectedItem();
             if (semester == null) return;
 
             Instructor inst = new Instructor();
             Map<String, Map<String, Object>> secMap=inst.getmysection(Iframe.user_id, semester);
-
             model.setRowCount(0);
-
             if (secMap == null || secMap.isEmpty()) {
                 JOptionPane.showMessageDialog(fm, "No Section Allotted", "Not Allotted", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-
             for (String secId : secMap.keySet()) {
                 Map<String, Object> details = secMap.get(secId);
                 model.addRow(new Object[]{
@@ -83,14 +73,7 @@ public class My_sections extends Iframe{
                 });
             }
         });
-
-        // Back button action
         back.addActionListener(e -> showPanel("home"));
-
-        // Add final panel to card layout
         cards.add(mySectionPanel, "mysections");
     }
-
-
-
 }

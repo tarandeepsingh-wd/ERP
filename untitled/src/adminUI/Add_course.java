@@ -12,12 +12,10 @@ public class Add_course extends Aframe {
         panel.setPreferredSize(new Dimension(1000, 600));
         panel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
 
-        // ===== Title =====
         JLabel title = new JLabel("All Courses", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 24));
         panel.add(title, BorderLayout.NORTH);
 
-        // ===== Table for all courses =====
         String[] columns = {"Course ID", "Course Title", "Credits"};
         DefaultTableModel model = new DefaultTableModel(columns, 0)
         {
@@ -33,7 +31,6 @@ public class Add_course extends Aframe {
         scrollPane.setBorder(BorderFactory.createTitledBorder("Courses List"));
         panel.add(scrollPane, BorderLayout.CENTER);
 
-        // ===== Bottom panel (Buttons) =====
         JPanel bottomPanel = new JPanel(new BorderLayout());
         JPanel leftButtons = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 10));
         JPanel rightButtons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 10));
@@ -65,11 +62,8 @@ public class Add_course extends Aframe {
 
 
         btnAdd.addActionListener(e -> openAddCourseFrame(model));
-
-
         btnBack.addActionListener(e -> showPanel("acad_option"));
 
-        // Add to cards
         cards.add(panel, "add_course");
     }
 

@@ -87,9 +87,9 @@ public class Sgrades extends Sframe {
 
             for (Map<String, Object> g : details) {
                 model.addRow(new Object[]{
-                        g.get("component"),    // component name
-                        g.get("max_scored"),       // scored marks
-                        g.get("max_marks")           // max marks
+                        g.get("component"),
+                        g.get("max_scored"),
+                        g.get("max_marks")
                 });
                 String grade = (String) g.get("total_grade");
                 if (grade != null && !grade.trim().equalsIgnoreCase("##") && !grade.trim().isEmpty()) {

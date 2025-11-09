@@ -8,14 +8,13 @@ public class Add_Inst extends Aframe {
     public static void addInstPanel() {
         JPanel addStudentPanel = new JPanel();
         addStudentPanel.setLayout(new BorderLayout());
-//        addStudentPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
         addStudentPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-        // Title
+
         JLabel title = new JLabel("Add New Instructor", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
         addStudentPanel.add(title, BorderLayout.NORTH);
 
-        // Form panel in center
         JPanel formPanel = new JPanel();
         formPanel.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -64,21 +63,14 @@ public class Add_Inst extends Aframe {
         formPanel.add(lblname, gbc);
         gbc.gridx = 1;
         formPanel.add(txtname, gbc);
-
-
-
         addStudentPanel.add(formPanel, BorderLayout.CENTER);
-
-        // Bottom panel for buttons
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton btnSubmit = new JButton("Add Instructor");
         JButton btnBack = new JButton("Back");
         bottomPanel.add(btnBack);
         bottomPanel.add(btnSubmit);
-
         addStudentPanel.add(bottomPanel, BorderLayout.SOUTH);
 
-        // Submit button action
         btnSubmit.addActionListener(e -> {
             String email = txtEmail.getText().trim();
             String pass = new String(txtPass.getPassword());
@@ -100,7 +92,7 @@ public class Add_Inst extends Aframe {
             } catch (SQLException ex) {
                 throw new RuntimeException(ex);
             }
-            // Clear fields
+
             txtEmail.setText("");
             txtPass.setText("");
             txtdesig.setText("");
@@ -108,10 +100,7 @@ public class Add_Inst extends Aframe {
             txtname.setText("");
         });
 
-        // Back button action
         btnBack.addActionListener(e -> Aframe.showPanel("add_option")); // Go back to home/dashboard
-
-        // Add panel to CardLayout
         cards.add(addStudentPanel, "addInstructor");
     }
 }
