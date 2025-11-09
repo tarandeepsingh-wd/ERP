@@ -8,7 +8,7 @@ import database.*;
 
 import static intructorUI.Iframe.*;
 
-// Make sure your CSV handler class is imported
+
 
 public class IE {
 
@@ -16,32 +16,29 @@ public class IE {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
 
-        // --- Top section ---
         JPanel top = new JPanel();
         JLabel title = new JLabel("Import / Export", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 20));
         top.add(title);
         panel.add(top, BorderLayout.NORTH);
 
-        // --- Center section ---
         JPanel center = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(20, 20, 20, 20);
         gbc.anchor = GridBagConstraints.CENTER;
 
-        // Label
         gbc.gridx = 0;
         gbc.gridy = 0;
         JLabel w = new JLabel("File Name:");
         center.add(w, gbc);
 
-        // Text Field
+
         gbc.gridx = 1;
         gbc.gridy = 0;
         JTextField file = new JTextField(15);
         center.add(file, gbc);
 
-        // Import Button
+
         gbc.gridx = 1;
         gbc.gridy = 1;
         JButton Import = new JButton("Import");
@@ -49,7 +46,7 @@ public class IE {
 
         // --- Add action ---
         Import.addActionListener(e -> {
-            String filename = file.getText().trim(); // ✅ Corrected
+            String filename = file.getText().trim();
 
             if (filename.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Please enter a CSV file name!", "Missing Input", JOptionPane.WARNING_MESSAGE);
@@ -62,7 +59,7 @@ public class IE {
                 return;
             }
             Csv_ie css=new Csv_ie();
-            boolean result = css.importCSV(file_name); // ✅ Use your import class
+            boolean result = css.importCSV(file_name);
             if (result) {
                 JOptionPane.showMessageDialog(null, "Imported Successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
             } else {
@@ -133,10 +130,10 @@ public class IE {
 //
 //        boolean result = CSVHandler.importCSV(file);
 //        if (result) {
-//            statusLabel.setText("✅ Import successful!");
+//            statusLabel.setText("Import successful!");
 //            JOptionPane.showMessageDialog(this, "CSV Imported Successfully!");
 //        } else {
-//            statusLabel.setText("❌ Import failed!");
+//            statusLabel.setText("Import failed!");
 //            JOptionPane.showMessageDialog(this, "Error importing CSV file.", "Error", JOptionPane.ERROR_MESSAGE);
 //        }
 //    }
