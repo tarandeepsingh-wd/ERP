@@ -4,6 +4,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.*;
+import java.util.List;
+
 import database.*;
 
 public class Add_course extends Aframe {
@@ -111,7 +113,9 @@ public class Add_course extends Aframe {
                 JOptionPane.showMessageDialog(addFrame, "All fields are required.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-
+            students std=new students();
+            List<Integer> roll_no_all=std.getallstudents();
+            Notification ntf=new Notification();
             try {
                 int credits = Integer.parseInt(creditsStr);
                 CourseList cs = new CourseList();
@@ -121,6 +125,9 @@ public class Add_course extends Aframe {
                     JOptionPane.showMessageDialog(addFrame, "Course added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
                     model.addRow(new Object[]{cid, title, credits});
                     addFrame.dispose();
+                    for(int ro:roll_no_all){
+                        ntf.addNotification("stud",ro,"New course is added "+cid);
+                    }
                 }
             } catch (NumberFormatException ex1) {
                 JOptionPane.showMessageDialog(addFrame, "Credits must be a number.", "Error", JOptionPane.ERROR_MESSAGE);

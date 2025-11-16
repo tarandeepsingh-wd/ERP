@@ -1,13 +1,19 @@
 package studentUI;
 import adminUI.*;
+import database.Notification;
+import database.students;
 import ui.Login_panel;
-
+import java.util.List;
+import java.util.ArrayList;
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+
 public class Sframe {
     protected static JPanel cards;
     protected static JFrame fm;
     protected static String user_id;
+    private static JLabel notifCountLabel;
 
     public void set_user_id(String id){
         user_id=id;
@@ -41,6 +47,9 @@ public class Sframe {
 //            Profile.profile();
         addHomePanel();
         leftPanel();
+        JPanel topBar = createTopBar();
+        fm.add(topBar, BorderLayout.NORTH);
+
 
         cards.setVisible(true);
         fm.add(cards);
@@ -58,6 +67,7 @@ public class Sframe {
 
     private static void addHomePanel() {
         JPanel homePanel = new JPanel();
+        homePanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
         homePanel.setLayout(new BorderLayout());
         JLabel welcome = new JLabel("Welcome, " + user_id, SwingConstants.CENTER);
         welcome.setFont(new Font("Arial", Font.BOLD, 20));
@@ -154,4 +164,51 @@ public class Sframe {
             showPanel("profile");
         });
     }
+    private static JPanel createTopBar() {
+        JPanel top = new JPanel(new BorderLayout());
+        top.setPreferredSize(new Dimension(900, 50));
+        top.setBackground(new Color(195, 175, 145));
+
+        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        right.setOpaque(false);
+        ImageIcon rawIcon = new ImageIcon("notification.png");
+        Image scaled = rawIcon.getImage().getScaledInstance(24, 24, Image.SCALE_SMOOTH);
+        ImageIcon bellIcon = new ImageIcon(scaled);
+        JLabel bell = new JLabel(bellIcon);
+        right.add(bell);
+        bell.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        bell.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                openNotificationPopup();
+            }
+        });
+        top.add(right, BorderLayout.EAST);
+        return top;
+    }
+    private static void openNotificationPopup() {
+
+        JDialog dialog = new JDialog(fm, "Notifications", true);
+        dialog.setSize(300, 300);
+        dialog.setLocationRelativeTo(fm);
+
+        JPanel box = new JPanel();
+        box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
+        Notification ntf=new Notification();
+        students std= new students();
+        int roll_no=std.getRoll_no(user_id);
+        List<String> notif = ntf.getNotificationsByRoll(roll_no);
+        for (String s : notif) {
+            box.add(notificationLabel("• " + s));
+        }
+        dialog.add(new JScrollPane(box));
+        dialog.setVisible(true);
+    }
+    private static JLabel notificationLabel(String text) {
+        JLabel l = new JLabel(text);
+        l.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        return l;
+    }
+
+
+
 }

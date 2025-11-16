@@ -12,7 +12,7 @@ import java.util.Set;
 public class Sfinal extends Sframe{
     public static void finalGrades() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
 
         JLabel title = new JLabel("Final Grades", SwingConstants.CENTER);
         title.setFont(new Font("Arial", Font.BOLD, 22));

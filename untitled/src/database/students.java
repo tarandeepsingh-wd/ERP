@@ -2,7 +2,9 @@ package database;
 
 import javax.swing.*;
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class students {
@@ -118,5 +120,22 @@ public class students {
         return data;
     }
 
-
-}
+    public List<Integer> getallstudents() {
+        List<Integer> students_all = new ArrayList<>();
+        String query = "SELECT roll_no FROM students";
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(query);
+            while (rs.next()) {
+                students_all.add(rs.getInt("roll_no"));
+            }
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return students_all;
+    }
+    }

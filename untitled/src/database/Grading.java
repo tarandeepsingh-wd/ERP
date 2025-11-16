@@ -81,13 +81,14 @@ public class Grading extends Erp_connector {
                 }
                 else grade = "F";
 
-                //  Update grade for all components
+                Notification ntf=new Notification();
                 String q4 = "UPDATE grade_stud SET grade = ? WHERE section_id = ? AND roll_no = ?";
                 PreparedStatement pstmt4 = conn.prepareStatement(q4);
                 pstmt4.setString(1, grade);
                 pstmt4.setString(2, section_id);
                 pstmt4.setInt(3, roll_no);
                 pstmt4.executeUpdate();
+                ntf.addNotification("stud1",roll_no,"Grades have been alloted for section "+section_id);
 
 //                System.out.println("Roll No: " + roll_no + " | Total: " + totalMarks + "/" + totalMax + " | %: " + percentage + " | Grade: " + grade);
             }

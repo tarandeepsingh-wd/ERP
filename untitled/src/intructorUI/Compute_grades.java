@@ -108,12 +108,18 @@ public class Compute_grades extends  Iframe{
             if (table.isEditing()) {     // DEMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM ...........WASTED ALMOST A DAY..... ON THIS SHIT
                 table.getCellEditor().stopCellEditing();
             }
+            Notification ntf = new Notification();
             if(tableModel.getRowCount()>0){
-            for (int i = 0; i < tableModel.getRowCount(); i++) {   //iterate over a table to make sure that marks will be updated
+            for (int i = 0; i < tableModel.getRowCount(); i++){
                 int roll = (int) tableModel.getValueAt(i, 0);
                 int marks = Integer.parseInt(tableModel.getValueAt(i, 1).toString());
                 System.out.println("Row " + i + " value: " + marks);
                 ch=gd.updateMarks(sec, comp, roll, marks);
+                try {
+                    ntf.addNotification("student",roll,"Marks have been awarded for "+comp+" in "+sec);
+                } catch (ClassNotFoundException ex) {
+                    throw new RuntimeException(ex);
+                }
             }
             if(ch==true) {
                 JOptionPane.showMessageDialog(fm, "Marks updated successfully");
@@ -132,7 +138,7 @@ public class Compute_grades extends  Iframe{
 
         calculate_grade.addActionListener(e->{
             if(!check){
-            String sec = (String) sectionBox.getSelectedItem();
+            String sec=(String) sectionBox.getSelectedItem();
             Grading gdg=new Grading();
             boolean chec=gdg.finalizeGrades(sec);
             if(chec==true){

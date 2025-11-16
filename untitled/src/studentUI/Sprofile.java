@@ -10,7 +10,7 @@ import java.util.Set;
 public class Sprofile extends Sframe{
     public static void profileUI() {
         JPanel panel = new JPanel(new BorderLayout());
-
+        panel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
         JLabel head = new JLabel("Student Profile", SwingConstants.CENTER);
         head.setFont(new Font("Arial", Font.BOLD, 22));
         panel.add(head, BorderLayout.NORTH);

@@ -43,9 +43,9 @@ public class IE {
         gbc.gridy = 1;
         JButton Import = new JButton("Import");
         center.add(Import, gbc);
-
-        // --- Add action ---
+        Setting stg=new Setting();
         Import.addActionListener(e -> {
+            if(!stg.isMaintenanceOn()){
             String filename = file.getText().trim();
 
             if (filename.isEmpty()) {
@@ -64,6 +64,9 @@ public class IE {
                 JOptionPane.showMessageDialog(null, "Imported Successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
             } else {
                 JOptionPane.showMessageDialog(null, "Error importing file!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+            }else{
+                JOptionPane.showMessageDialog(fm,"Under Maintenance","Maintenance",JOptionPane.INFORMATION_MESSAGE);
             }
         });
 

@@ -10,6 +10,7 @@ public class Stt extends Sframe{
 
     public static void timetableUI() {
         JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
         JLabel head = new JLabel("My Timetable", SwingConstants.CENTER);
         head.setFont(new Font("Arial", Font.BOLD, 20));
         panel.add(head, BorderLayout.NORTH);
