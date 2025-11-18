@@ -19,7 +19,7 @@ public class Aframe {
         fm.setSize(900, 550);
         fm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        ImageIcon icon = new ImageIcon("admin.png");
+        ImageIcon icon = new ImageIcon("untitled/Icons/admin.png");
         fm.setIconImage(icon.getImage());
         try {
             Dashboard.addDashboardPanel();
@@ -66,7 +66,7 @@ public class Aframe {
 
 
     public static void leftPanel() {
-        ImageIcon icon = new ImageIcon("back.jpg"); // replace with your path
+        ImageIcon icon = new ImageIcon("untitled/Images/back.jpg"); // replace with your path
         Image bgImage = icon.getImage();
         JPanel backgroundPanel = new JPanel() {
             @Override

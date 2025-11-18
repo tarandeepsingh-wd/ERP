@@ -62,16 +62,22 @@ public Sections(){
     //  Delete a section.... also remove from grade_stud and grade_prof
     public boolean deleteSection(String sectionId) {
         String query = "DELETE FROM sections WHERE section_id = ?";
-        try {
-            Erp_connector.buildConnection();
-            Connection conn = Erp_connector.connect;
-            PreparedStatement pstmt = conn.prepareStatement(query);
-            pstmt.setString(1, sectionId);
-            int rows = pstmt.executeUpdate();
-            return rows > 0;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
+        Enrollments enrl=new Enrollments();
+        List<Integer> stud=enrl.getStudentsInSection(sectionId);
+        if(stud.isEmpty()) {
+            try {
+                Erp_connector.buildConnection();
+                Connection conn = Erp_connector.connect;
+                PreparedStatement pstmt = conn.prepareStatement(query);
+                pstmt.setString(1, sectionId);
+                int rows = pstmt.executeUpdate();
+                return rows > 0;
+            } catch (Exception e) {
+                e.printStackTrace();
+                return false;
+            }
+        }else{
+            return  false;
         }
     }
     

@@ -4,6 +4,7 @@ import database.*;
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -74,8 +75,9 @@ public class Edit extends Aframe {
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton btnBack = new JButton("Back");
         JButton btnSubmit = new JButton("Update Section");
-
+        JButton Dltsec= new JButton("Delete");
         bottomPanel.add(btnBack);
+        bottomPanel.add(Dltsec);
         bottomPanel.add(btnSubmit);
         panel.add(bottomPanel, BorderLayout.SOUTH);
 
@@ -129,8 +131,8 @@ public class Edit extends Aframe {
                 JOptionPane.showMessageDialog(fm, "All fields are required", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-
-
+            Enrollments enrl=new Enrollments();
+            List<Integer> studets=enrl.getStudentsInSection(sectionId);
                 try {
                     int capacity = Integer.parseInt(capacityStr);
                     int year = Integer.parseInt(yearStr);
@@ -146,13 +148,17 @@ public class Edit extends Aframe {
                         ca = false;
                         JOptionPane.showMessageDialog(fm, "Year cannot be negative", "Invalid Input", JOptionPane.ERROR_MESSAGE);
                     }
-
+                    Notification ntf=new Notification();
                     if (capa && ca) {
                         Sections sec = new Sections();
                         boolean updated = sec.updateSection(sectionId, instId, dayTime, room, capacity, sem, year);
 
                         if (updated) {
+                            ntf.addNotification(instId,-1,"Your section "+sectionId+" have been updated");
                             JOptionPane.showMessageDialog(fm, "Section updated successfully", "Success", JOptionPane.INFORMATION_MESSAGE);
+                            for(int no:studets){
+                                ntf.addNotification("##",no,"Your section "+sectionId+" have been updated");
+                            }
                         }
                     }
                 } catch (Exception ex) {
@@ -163,7 +169,16 @@ public class Edit extends Aframe {
         });
 
         btnBack.addActionListener(e -> showPanel("acad_option"));
-
+        Dltsec.addActionListener(e->{
+            String secid= (String) cmbSecId.getSelectedItem();
+            Sections sec=new Sections();
+            if(sec.deleteSection(secid)){
+                JOptionPane.showMessageDialog(fm,"Section Deleted","Remove Section",JOptionPane.INFORMATION_MESSAGE);
+            }
+            else{
+                JOptionPane.showMessageDialog(fm,"Students are enrolled,can not delete","Remove section",JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
         cards.add(panel, "edit");
         showPanel("edit");
     }

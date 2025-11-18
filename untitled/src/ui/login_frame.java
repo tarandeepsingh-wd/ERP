@@ -13,9 +13,9 @@ public class login_frame {
         fm.setSize(700, 450);
         fm.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 //        fm.setLayout(new BorderLayout()); // better for full panel
-        ImageIcon icon = new ImageIcon("user.png");
+        ImageIcon icon = new ImageIcon("untitled/Icons/user.png");
         fm.setIconImage(icon.getImage());
-        ImageIcon bgIcon=new ImageIcon("background.jpg");
+        ImageIcon bgIcon=new ImageIcon("back.jpg");
         Image bgImage = bgIcon.getImage();
         fm.setLocationRelativeTo(null); // center on screen
         fm.setVisible(true);

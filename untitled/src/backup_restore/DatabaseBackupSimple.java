@@ -6,11 +6,11 @@ import java.io.InputStreamReader;
 
 public class DatabaseBackupSimple {
 
-    public static void backupDatabase(String dbName, String user, String password) {
+    public static void backupDatabase(String dbName, String user, String password,String file) {
         try {
 
             String dumpPath = "\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysqldump.exe\"";
-            String fileName = "erp_backup.sql";
+            String fileName = file;
 
             String command = String.format("%s -u%s -p%s %s -r %s",
                     dumpPath, user, password, dbName, fileName);
@@ -39,11 +39,11 @@ public class DatabaseBackupSimple {
         }
     }
 
-    public static void restoreDatabase(String dbName, String user, String password) {
+    public static void restoreDatabase(String dbName, String user, String password,String file) {
         try {
             // Full path to mysql.exe (adjust if installed elsewhere)
             String mysqlPath = "\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\"";
-            String fileName = "erp_backup.sql";
+            String fileName = file;
 
             // Use cmd.exe to handle input redirection (<)
             String command = String.format("%s -u%s -p%s %s < %s",

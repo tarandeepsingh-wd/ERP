@@ -48,4 +48,25 @@ public class Notification {
         }
         return notifications;
     }
+    public List<String> getNotificationsByID(String id) {
+        List<String> notifications = new ArrayList<>();
+        Connection con;
+        PreparedStatement ps;
+        ResultSet rs ;
+
+        try {
+            Erp_connector.buildConnection();
+            con=Erp_connector.connect;
+            String query = "SELECT message FROM notification WHERE user_id = ? ORDER BY created_at DESC";
+            ps=con.prepareStatement(query);
+            ps.setString(1, id);
+            rs=ps.executeQuery();
+            while (rs.next()) {
+                notifications.add(rs.getString("message"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return notifications;
+    }
 }
