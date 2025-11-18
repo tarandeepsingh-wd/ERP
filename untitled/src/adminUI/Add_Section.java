@@ -163,18 +163,19 @@ public class Add_Section extends Aframe {
                     JOptionPane.showMessageDialog(frame, "Capacity or year cannot be negative!", "Invalid Input", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
-
+                Notification ntf=new Notification();
                 Sections SEC = new Sections();
                 boolean success = SEC.addSection(sectionId, courseId, instId, dayTime, room, capacity, sem, year);
                 if (success) {
                     JOptionPane.showMessageDialog(frame, "Section added successfully!");
+                    ntf.addNotification(instId,-1,"You have been alloted "+sectionId);
                     frame.dispose();
-                    loadSections(); // refresh the main table
+                    loadSections();
                 } else {
                     JOptionPane.showMessageDialog(frame, "Failed to add section.", "Error", JOptionPane.ERROR_MESSAGE);
                 }
 
-            } catch (NumberFormatException ex) {
+            } catch (NumberFormatException | ClassNotFoundException ex) {
                 JOptionPane.showMessageDialog(frame, "Invalid numeric fields.", "Error", JOptionPane.ERROR_MESSAGE);
             }
         });

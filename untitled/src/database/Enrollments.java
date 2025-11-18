@@ -350,4 +350,24 @@ public List<Map<String, Object>> getGradesForSection(int roll_no, String section
         return list;
     }
 
+    public List<Integer> getStudentsInSection(String sectionId) {
+        List<Integer> students = new ArrayList<>();
+        String query = "SELECT roll_no FROM enrollments WHERE section_id = ?";
+        try {
+            Erp_connector.buildConnection();
+            Connection conn = Erp_connector.connect;
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, sectionId);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                students.add(rs.getInt("roll_no"));
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        return students;
+    }
+
+
+
 }

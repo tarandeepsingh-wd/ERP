@@ -1,10 +1,14 @@
 package intructorUI;
 
 import adminUI.*;
+import database.Notification;
+import database.students;
+import studentUI.Sprofile;
 import ui.Login_panel;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 public class Iframe {
         protected static JPanel cards;
@@ -50,6 +54,8 @@ public class Iframe {
 //            }
             addHomePanel();
             leftPanel();
+            JPanel topBar = createTopBar();
+            fm.add(topBar, BorderLayout.NORTH);
 
             cards.setVisible(true);
             fm.add(cards);
@@ -100,10 +106,10 @@ public class Iframe {
             JButton btnmysections = new JButton("My Sections");
             JButton btncsv = new JButton("Import Grades");
             JButton btngrades = new JButton("Allot Grades");
-            JButton btnviewprofile = new JButton("Profile");
+//            JButton btnviewprofile = new JButton("Profile");
             JButton btnLogout = new JButton("Logout");
 
-            JButton[] buttons = {btnviewprofile, btnDashboard, btnmysections, btngrades,btncsv, btnLogout};
+            JButton[] buttons = {btnDashboard, btnmysections, btngrades,btncsv, btnLogout};
             for (JButton btn : buttons) {
                 btn.setAlignmentX(Component.CENTER_ALIGNMENT);
                 btn.setMaximumSize(new Dimension(150, 30)); // fixed size for consistency
@@ -141,14 +147,71 @@ public class Iframe {
                 Dasboard.statsPanel();
                 showPanel("stats");
             });
-            btnviewprofile.addActionListener(e->showPanel("profile"));
+//            btnviewprofile.addActionListener(e->showPanel("profile"));
             btncsv.addActionListener(e->showPanel("IE"));
         }
 
+    private static JPanel createTopBar() {
+        JPanel top = new JPanel(new BorderLayout());
+        top.setPreferredSize(new Dimension(900, 50));
+        top.setBackground(new Color(195, 175, 145));
 
+        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JPanel left=new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-//        btnAddUser.addActionListener(new MenuAction("AddUser"));
-//        btnMaintenance.addActionListener(new MenuAction("Maintenance"));
-//        btnViewStudents.addActionListener(new MenuAction("ViewStudents"));
+        right.setOpaque(false);
+        left.setOpaque(false);
+        ImageIcon rawIcon = new ImageIcon("notification.png");
+        Image scaled = rawIcon.getImage().getScaledInstance(27, 27, Image.SCALE_SMOOTH);
+        ImageIcon bellIcon = new ImageIcon(scaled);
+
+        ImageIcon rawIcon2 = new ImageIcon("account.png");
+        Image scaled2 = rawIcon2.getImage().getScaledInstance(27, 27, Image.SCALE_SMOOTH);
+        ImageIcon bellIcon2 = new ImageIcon(scaled2);
+        JLabel bell2=new JLabel(bellIcon2);
+        left.add(bell2);
+
+        bell2.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        bell2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Profile.profilePanel();
+                showPanel("profile");
+            }
+        });
+        JLabel bell = new JLabel(bellIcon);
+        right.add(bell);
+        bell.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        bell.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                openNotificationPopup();
+            }
+        });
+        top.add(left,BorderLayout.WEST);
+        top.add(right, BorderLayout.EAST);
+        return top;
+    }
+    private static void openNotificationPopup() {
+
+        JDialog dialog = new JDialog(fm, "Notifications", true);
+        dialog.setSize(300, 300);
+        dialog.setLocationRelativeTo(fm);
+
+        JPanel box = new JPanel();
+        box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
+        Notification ntf=new Notification();
+        students std= new students();
+        String uid=user_id;
+        List<String> notif = ntf.getNotificationsByID(uid);
+        for (String s : notif) {
+            box.add(notificationLabel("• " + s));
+        }
+        dialog.add(new JScrollPane(box));
+        dialog.setVisible(true);
+    }
+    private static JLabel notificationLabel(String text) {
+        JLabel l = new JLabel(text);
+        l.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        return l;
+    }
 
 }

@@ -101,10 +101,10 @@ public class Sframe {
         JButton btnmysection = new JButton("My Section");
         JButton btntt = new JButton("Time Table");
         JButton btngrade = new JButton("Grades");
-        JButton btnprofile = new JButton("Profile");
+//        JButton btnprofile = new JButton("Profile");
         JButton btnLogout = new JButton("Logout");
 
-        JButton[] buttons = {btnprofile, btncourses, btnmysection, btntt, btngrade, btnLogout};
+        JButton[] buttons = { btncourses, btnmysection, btntt, btngrade, btnLogout};
         for (JButton btn : buttons) {
             btn.setAlignmentX(Component.CENTER_ALIGNMENT);
             btn.setMaximumSize(new Dimension(225, 50));
@@ -159,10 +159,10 @@ public class Sframe {
             Stt.timetableUI();
             showPanel("timetable");
         });
-        btnprofile.addActionListener(e->{
-            Sprofile.profileUI();
-            showPanel("profile");
-        });
+//        btnprofile.addActionListener(e->{
+//            Sprofile.profileUI();
+//            showPanel("profile");
+//        });
     }
     private static JPanel createTopBar() {
         JPanel top = new JPanel(new BorderLayout());
@@ -170,10 +170,27 @@ public class Sframe {
         top.setBackground(new Color(195, 175, 145));
 
         JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JPanel left=new JPanel(new FlowLayout(FlowLayout.LEFT));
+
         right.setOpaque(false);
+        left.setOpaque(false);
         ImageIcon rawIcon = new ImageIcon("notification.png");
-        Image scaled = rawIcon.getImage().getScaledInstance(24, 24, Image.SCALE_SMOOTH);
+        Image scaled = rawIcon.getImage().getScaledInstance(27, 27, Image.SCALE_SMOOTH);
         ImageIcon bellIcon = new ImageIcon(scaled);
+
+        ImageIcon rawIcon2 = new ImageIcon("account.png");
+        Image scaled2 = rawIcon2.getImage().getScaledInstance(27, 27, Image.SCALE_SMOOTH);
+        ImageIcon bellIcon2 = new ImageIcon(scaled2);
+        JLabel bell2=new JLabel(bellIcon2);
+        left.add(bell2);
+
+        bell2.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        bell2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Sprofile.profileUI();
+                showPanel("profile");
+            }
+        });
         JLabel bell = new JLabel(bellIcon);
         right.add(bell);
         bell.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -182,6 +199,7 @@ public class Sframe {
                 openNotificationPopup();
             }
         });
+        top.add(left,BorderLayout.WEST);
         top.add(right, BorderLayout.EAST);
         return top;
     }

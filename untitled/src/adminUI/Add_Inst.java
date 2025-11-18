@@ -86,10 +86,14 @@ public class Add_Inst extends Aframe {
             }
 
             try {
+                Notification ntf=new Notification();
                 if(add_us.add_instructor("instructor",email,pass,name,depart,desig)){
                     JOptionPane.showMessageDialog(fm, "Instructor added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                    ntf.addNotification(email,-1,"Your profile has been created by admin");
                 }
             } catch (SQLException ex) {
+                throw new RuntimeException(ex);
+            } catch (ClassNotFoundException ex) {
                 throw new RuntimeException(ex);
             }
 
