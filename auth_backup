@@ -1,0 +1,78 @@
+-- MySQL dump 10.13  Distrib 8.0.43, for Win64 (x86_64)
+--
+-- Host: localhost    Database: project
+-- ------------------------------------------------------
+-- Server version	8.0.43
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `courselist`
+--
+
+DROP TABLE IF EXISTS `courselist`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `courselist` (
+  `code` varchar(10) NOT NULL,
+  `title` varchar(50) NOT NULL,
+  `credits` int NOT NULL,
+  `capacity` int NOT NULL,
+  `instructor` varchar(50) NOT NULL,
+  PRIMARY KEY (`code`,`title`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `courselist`
+--
+
+LOCK TABLES `courselist` WRITE;
+/*!40000 ALTER TABLE `courselist` DISABLE KEYS */;
+/*!40000 ALTER TABLE `courselist` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `login`
+--
+
+DROP TABLE IF EXISTS `login`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `login` (
+  `who` varchar(100) NOT NULL,
+  `email_id` varchar(250) NOT NULL,
+  `password` varchar(250) NOT NULL,
+  PRIMARY KEY (`email_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `login`
+--
+
+LOCK TABLES `login` WRITE;
+/*!40000 ALTER TABLE `login` DISABLE KEYS */;
+INSERT INTO `login` VALUES ('admin','aadminn@gm.com','$2a$12$cINkGWoArB6hXoZRtod.9.QpHi2nRP5LKQJt/uGwBMi5VH6bZQfz6'),('student','ab@gm.cm','$2a$12$uSFscD.UnABA/5T28anm7ODBAacKr1xLjWV71/E9synCcehcH51lu'),('student','ab@gm.com','$2a$12$igVEq4UROi6ViabM1V/DwejFmn.iRtaN8cnDK9w.zitlocLFrEdjS'),('student','abc@gm.com','$2a$12$Vs4AbsgpykbPbR0ZTr.yLesXd.TuD8Y1wAlng1TxJfBXSn/qDW.gC'),('student','abcd@gm.com','$2a$12$cek8ymsFz2mvcsLhNYaC3uq86dDJaGiXrIUptbCi82i2YOwI/1WqS'),('student','admin@gm.com','$2a$12$mZVVeepRVxm96X.pDA9/tevUKoaV/MyEcxz5O9pHDDbg6xFtzwt.W'),('admin','adminn@gm.com','$2a$12$/YhovBGqBNabRIpkxI5reuBowEN9LbMlnxY3zeQcjlhtdHlcUFuUK'),('instructor','aksh@gm.com','$2a$12$/4y5ufJcHsTXHzVvEGcMRe6BeRw7ILm0U.87QNNonToWjjpP84Wda'),('student','baunu@gm.com','$2a$12$f0rcIWbh3AAmSImdfAImo.YTzQoeTkR6xvPy/yFlTeOUjt9j8iZJS'),('instructor','buddhu@gm.com','$2a$12$NWlVYkaT7itaBBsxoFERj.x5q4jXMgs4CiPAXCish0FOApSSbBGyS'),('student','mannu@gm.com','$2a$12$1/PbruxCY7uhgcoiBbrtMuLnHuCkrL3zAoQI3.jIR6BWIEz9M/JMK'),('instructor','rebello@gm.com','$2a$12$oHnLDhgGUzOm9LwQA.YhL.r4goAiAjbV44vWLo5j.Jkk6/jfsVd2u'),('instructor','rohit@gm.com','$2a$12$IXvk/ILHTE02ZJkr5O3XfuqmH5bQkqZx2PDQ8ylhTUdLpWCRw3kAW'),('student','rushil@gm.com','$2a$12$wJhSJKkvfM.mw5bdJZ/FCOKCFCR0cKRDeEsMtStlPzsYZelH4c716'),('student','shanky@gm.com','$2a$12$PmBSbRSeQUc1eo7rCLDy4.8ZQHp0rYQxzKBvXyMt22fTnpzt98V5y'),('student','taran@gm.com','$2a$12$l/KjBh85ELx8g2LfH2elYuQmbSAzmOZna4y6dty0Q533cHqDVeejW'),('instructor','thomas@gm.com','$2a$12$iVS1W67iTZU73a0GuzQt7uoTDJuHP80DWllMK4LssaE5NnSvvaxLS'),('instructor','victor@gm.com','$2a$12$PD337l5EgU.tiMQJvkIEYuZfggALzGBD119a39fMA/7RDTHgTgL1G');
+/*!40000 ALTER TABLE `login` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2025-11-19 15:36:39
