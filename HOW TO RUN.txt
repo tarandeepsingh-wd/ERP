@@ -1,0 +1,114 @@
+# HOW TO RUN 
+UNIVERSITY ERP SYSTEM
+
+# OVERVIEW
+This guide shows step-by-step how to run the Java/IntelliJ ERP system using MySQL.
+Databases used:
+* erp - contains ERP tables: admin, courselist, date_time, enrollments, grade_prof, grade_stud, instructor, notification, sections, settings, students
+* project -contains 1 table: login (project module)
+
+Follow these steps exactly to make the application run on any machine.
+1. REQUIREMENTS
+* Java JDK 17 or JDK 21 
+* IntelliJ IDEA 
+* MySQL Server 8.x 
+* mysql-connector-j-8.x.x.jar
+* jBCrypt 
+
+
+
+2. CREATE DATABASES
+
+Open MySQL (Workbench or CLI) and run:
+
+CREATE DATABASE IF NOT EXISTS erp;
+CREATE DATABASE IF NOT EXISTS project;
+
+
+
+3. HOW TO IMPORT .sql FILES (DETAILED)
+
+# Using MySQL Workbench(GUI)
+
+1. Open MySQL Workbench and connect to your local MySQL server.
+2. In the top menu: Server → Data Import (or Server → Data Import/Restore depending on version).
+3. Choose Import from Self-Contained File.
+	For erp : click the file chooser and select the erp.sql file(placed in ./untitled/Database).
+   	For project : repeat with  auth.sql(placed in ./untitled/Database).
+4. Under Default Target Schema,choose or create the target database:
+   * For erp.sql, set target schema to erp.
+   * For auth.sql, set target schema to project.
+   (If target schema does not exist, create it with CREATE DATABASE first.)
+
+5. Check the options:
+   Dump Structure and Data(or both Structure and Data checkboxes).
+
+6. Click Start Import.
+
+After import, verify using either Workbench or CLI:
+
+Workbench:
+
+* Expand SCHEMAS → erp → Tables and confirm these exist:
+  admin, courselist, date_time, enrollments, grade_prof, grade_stud, instructor, notification, sections, settings, students
+* Expand SCHEMAS → project → Tables and confirm login exists.
+
+CLI:
+
+mysql -u root -p
+SHOW DATABASES;
+USE erp;
+SHOW TABLES;
+confirm these exist:
+  admin, courselist, date_time, enrollments, grade_prof, grade_stud, instructor, notification, sections, settings, students
+USE project;
+SHOW TABLES;
+confirm login exists
+
+If SHOW TABLES; lists the expected tables, import succeeded.
+
+
+
+4. ADD / CONNECT ALL JAR FILES IN INTELLIJ
+
+JARs are placed into Libraries folder under  (create `/lib` in project root if not present). Required JARs:
+
+*mysql-connector-j-8.x.x.jar
+*jbcrypt.jar
+
+To add to sql connector to Intellij classpath:
+
+1. Open IntelliJ → select project.
+2. File → Project Structure (or press Ctrl+Alt+Shift+S).
+3. In left pane select Modules → choose your module → Dependencies tab.
+4. Click + → JARs or directories.
+5. Navigate to /Libraries and select sql connector jar → click OK.
+6. click Apply → OK.
+
+For jbcrypt Library:
+*File → Project Structure → Libraries → + → Java → Navigate to /Libraries and select jbcrypt-0.4.jar → assign to module.
+
+
+
+5. CHANGE DB PASSWORD (Erp_Connector file)
+
+You must update the DB username/password in your project’s connector class.
+
+Location (as you specified):
+In Src Under databases package → Erp_Connector.java
+
+Open Erp_Connector.java and find the connection details, typically:
+connect = DriverManager.getConnection("jdbc:mysql://localhost:3306/erp", "root", "abc"); // replace abc with your password and root with your your database username
+
+Similarly In src Under authen -> Connector
+conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/project", "root", "abc"); // replace abc with your password and root with your your database username
+
+
+
+6. SETUP & RUN IN INTELLIJ
+
+1. Open IntelliJ → File → Open → choose project folder.
+2. Confirm JAR ad Library are present under Modules → Dependencies.
+3. Locate the main class (the one with public static void main(String[] args)), e.g.,Main.
+4. Right-click that file →Run Main (or create a Run Configuration):
+5. The GUI login should appear. Use the sample credentials present in your imported SQL data.

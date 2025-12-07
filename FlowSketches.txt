@@ -1,0 +1,182 @@
+FLOW SKETCHES
+
+
+1. STUDENT LOGIN
+Student opens portal
+→ Enters username and password
+→ System authenticates credentials
+→ If valid: redirect to dashboard
+→ If invalid: show error and retry
+
+
+
+2. STUDENT ENROLLMENT
+Student logs in
+→ Click on "Courses"
+→ Selects a semester(ex: spring, winter)
+→ System shows courses and students select to enroll
+→ System checks:
+      - Add/Drop time
+      - Seat capacity
+      - Already Enrolled
+→ If all OK: enroll student
+→ Update enrollment table
+→ Show confirmation
+→ If not OK: show error message
+
+
+
+3. STUDENT DROP COURSE
+Student logs in
+→ Opens "My Courses"
+→ Selects course to drop
+→ System asks for confirmation
+→ If confirmed:
+      - Add/Drop time
+      - Remove enrollment entry
+      - Update seat count
+      - Show success message
+→ If failed : show error message
+
+
+
+4. STUDENT TRANSCRIPT + MARKS + DOWNLOAD
+Student logs in
+→ Clicks on "Grades"
+→ System fetches all courses and grades
+→ System displays transcript
+→ Student clicks "Download"
+→ System generates csv 
+→ File downloaded as student_roll.csv
+
+
+
+5. STUDENT TIMETABLE
+Student logs in
+→ Opens "My Timetable"
+→ System loads all enrolled courses
+→ Fetch section timings and room data
+→ System generates timetable grid
+→ Display timetable to student
+
+
+
+6. INSTRUCTOR: VIEW STATS FOR SUBJECT & COMPONENT
+Admin logs in
+→ Clicks on Dashboard
+→ Select Section
+→ Selects component (Assignment / Quiz / Midterm / Final)
+→ System computes statistics (mean, median, highest, lowest)
+→ Display statistics to Instructor
+
+
+
+7. INSTRUCTOR: Allot Grades →  ADD COMPONENT
+ Allot Grades → Allot Grades → Select Section → Select Component → Give Marks
+Instructor logs in
+→ clicks Allot Grades
+→ select section
+→ Selects course
+→ Clicks "Add Component"
+→ Enters component details (type, weightage, description)
+→ System creates component
+
+Instructor then go back and 
+→ clicks Allot Grade
+→ select section
+→ select component
+→ Enter Grades
+→ save Grades
+→ notify all the students 
+
+
+Instructor clicks "Generate Grades"
+→ System checks that overall weightage off component is 100
+→ If yes then, 
+→ System applies grading logic
+→ Grades generated
+→ Instructor publishes grades
+→ all the students get notification
+
+
+
+8. INSTRUCTOR: IMPORT CSV FOR COMPONENT
+Instructor logs in
+→ Clicks "Import CSV"
+→ Uploads CSV file
+→ If valid: insert/update marks
+→ Show success message
+→ instructor views component to verify marks
+
+
+
+9. INSTRUCTOR: EXPORT CSV
+Instructor logs in
+→ Clicks Allot Grade
+→ Selects Allot Grade
+→ Selects section
+→ Selects component
+→ Clicks "Export CSV"
+→ System generates CSV file
+→ Download CSV
+
+
+
+10. ADMIN: ADD STUDENT / ADMIN / INSTRUCTOR
+Admin logs in (admin role)
+→ Opens User Management
+→ Selects user type (Student / Instructor / Admin)
+→ Enters required details
+→ System validates information
+→ System creates user account
+→ Credentials provided to user
+
+
+11. ADMIN: CREATE COURSE & CREATE SECTION
+CREATE COURSE:
+Admin logs in
+→ Opens Academic Management
+→ Clicks "Create Course"
+→ Enters course code, title, credits
+→ System creates course
+→ Notify all Students
+
+CREATE SECTION:
+Admin selects course
+→ Clicks "Add Section"
+→ Enters section ID, timings, capacity, instructor
+→ System creates section
+
+
+
+12. ADMIN: EDIT SECTION DETAILS
+Admin logs in
+→ Opens Course Management
+→ Selects course
+→ Selects section
+→ Clicks "Edit Section"
+→ Updates professor, capacity, schedule
+→ Notify all the students enrolled in that section and also instructor
+→ System saves changes
+
+
+
+13. ADMIN: TOGGLE MAINTENANCE MODE
+Admin logs in (admin role)
+→ Opens Settings
+→ Clicks "Maintenance Mode"
+→ Toggle ON
+→ System locks write access for all instructors and students
+→ Display maintenance active
+Toggle OFF
+→ System restores write access
+
+
+
+14. ADMIN: BACKUP DATABASE
+Admin logs in (admin role)
+→ Opens Settings
+→ Clicks "Backup Database"
+→ System generates database dump
+→ Backup file made available for download
+→ Admin downloads the file
