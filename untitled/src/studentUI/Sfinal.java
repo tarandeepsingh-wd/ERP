@@ -30,8 +30,8 @@ public class Sfinal extends Sframe{
         Grades gd = new Grades();
         Set<Map<String, Object>> data = gd.getFinalGrades(roll_no);
         model.setRowCount(0);
-        if (data == null || data.isEmpty()) {
-            JOptionPane.showMessageDialog(fm, "Final grades not available yet.", "No Data", JOptionPane.WARNING_MESSAGE);
+        if (data.isEmpty()) {
+//            JOptionPane.showMessageDialog(fm, "Final grades not available yet.", "No Data", JOptionPane.WARNING_MESSAGE);
         } else {
             for (Map<String, Object> row : data) {
                 model.addRow(new Object[]{

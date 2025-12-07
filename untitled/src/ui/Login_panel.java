@@ -99,7 +99,7 @@ public class Login_panel extends login_frame {
                             login_button.setEnabled(false);
                             countdownLabel.setVisible(true);
 
-                            // === Countdown Timer Logic ===
+
                             final int[] timeLeft = {LOCKOUT_TIME};
                             countdownLabel.setText("Try again in " + timeLeft[0] + " seconds...");
 

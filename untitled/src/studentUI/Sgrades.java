@@ -141,6 +141,13 @@ public class Sgrades extends Sframe {
 //        lblGrade.setText("Total Grade: " + totalGrade);
         Back.addActionListener(e->showPanel("home"));
         FG.addActionListener(e->{
+            int roll_no = std.getRoll_no(Sframe.user_id);
+            Grades gd = new Grades();
+            Set<Map<String, Object>> data = gd.getFinalGrades(roll_no);
+            model.setRowCount(0);
+            if (data.isEmpty()) {
+                JOptionPane.showMessageDialog(fm, "Final grades not available yet.", "No Data", JOptionPane.WARNING_MESSAGE);
+            }
             Sfinal.finalGrades();
             showPanel("finalgrades");
         });

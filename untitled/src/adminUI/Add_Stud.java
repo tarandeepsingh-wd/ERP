@@ -94,10 +94,14 @@ public class Add_Stud extends Aframe {
             }
 
             try {
+                Notification ntf=new Notification();
                 if(add_us.add_student("student",email,pass,program,roll_no,year_int)){
                     JOptionPane.showMessageDialog(fm, "Student added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                    ntf.addNotification("##",roll_no,"Your profile has been created by admin");
                 }
             } catch (SQLException ex) {
+                throw new RuntimeException(ex);
+            } catch (ClassNotFoundException ex) {
                 throw new RuntimeException(ex);
             }
 

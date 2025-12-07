@@ -69,15 +69,15 @@ public class Maintenance_mode extends Aframe {
             String dbName = "erp";
             String user = "root";
             String password = "Taran1#1";
-            DatabaseBackupSimple.backupDatabase(dbName, user, password,"erp_backup");
-            DatabaseBackupSimple.backupDatabase("project",user,password,"auth_backup");
+            DatabaseBackupSimple.backupDatabase(dbName, user, password,"erp_backup.sql");
+            DatabaseBackupSimple.backupDatabase("project",user,password,"auth_backup.sql");
         });
         btnRestore.addActionListener(e -> {
             String dbName = "erp";
             String user = "root";
             String password = "Taran1#1";
-            DatabaseBackupSimple.restoreDatabase(dbName, user, password,"erp_backup");
-            DatabaseBackupSimple.restoreDatabase("project",user,password,"auth_backup");
+            DatabaseBackupSimple.restoreDatabase(dbName, user, password,"erp_backup.sql");
+            DatabaseBackupSimple.restoreDatabase("project",user,password,"auth_backup.sql");
         });
 
         btnBack.addActionListener(e -> showPanel("home"));

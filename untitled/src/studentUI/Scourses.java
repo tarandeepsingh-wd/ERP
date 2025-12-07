@@ -135,8 +135,8 @@ public class Scourses extends Sframe{
                         }
                     }
                     if (!enrolled) {
-                        JOptionPane.showMessageDialog(fm, "No available seat or already enrolled for " + course_id,
-                                "Error", JOptionPane.ERROR_MESSAGE);
+//                        JOptionPane.showMessageDialog(fm, "No available seat or already enrolled for " + course_id,
+//                                "Error", JOptionPane.ERROR_MESSAGE);
                     } else {
                         success = true;
                     }

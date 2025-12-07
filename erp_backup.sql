@@ -35,7 +35,7 @@ CREATE TABLE `admin` (
 
 LOCK TABLES `admin` WRITE;
 /*!40000 ALTER TABLE `admin` DISABLE KEYS */;
-INSERT INTO `admin` VALUES ('aadmin@gm.com','arja'),('adminn@gm.com','taran');
+INSERT INTO `admin` VALUES ('admin1@gmail.com','admin');
 /*!40000 ALTER TABLE `admin` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -60,7 +60,7 @@ CREATE TABLE `courselist` (
 
 LOCK TABLES `courselist` WRITE;
 /*!40000 ALTER TABLE `courselist` DISABLE KEYS */;
-INSERT INTO `courselist` VALUES ('CSE101','Introduced to Prggrammin',4),('CSE112','CO',4),('CSE201','Advanced Programming',4),('CSE203','OS',4),('CSE333','Parallel Pogramming',4),('final_100','finally_done',2),('MTH101','LA',4),('PA','PAAAA',4),('TARAN_101','abcdef',2),('test_100','tt',2);
+INSERT INTO `courselist` VALUES ('CSE100','Introduction to Programming',4);
 /*!40000 ALTER TABLE `courselist` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -87,7 +87,7 @@ CREATE TABLE `date_time` (
 
 LOCK TABLES `date_time` WRITE;
 /*!40000 ALTER TABLE `date_time` DISABLE KEYS */;
-INSERT INTO `date_time` VALUES ('##','2025-10-20','2025-10-27','00:00:00','15:00:00');
+INSERT INTO `date_time` VALUES ('##','2025-11-27','2025-11-30','00:00:00','23:59:59');
 /*!40000 ALTER TABLE `date_time` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -112,7 +112,7 @@ CREATE TABLE `enrollments` (
 
 LOCK TABLES `enrollments` WRITE;
 /*!40000 ALTER TABLE `enrollments` DISABLE KEYS */;
-INSERT INTO `enrollments` VALUES (521,'A',0),(521,'FI_A',0),(521,'IP_B',0),(521,'LA_A',0),(521,'PP_A',0),(521,'SEC_ddv',0),(521,'test',0),(521,'tt_a',0),(607,'A',0),(607,'FI_A',0),(607,'IP_B',0),(607,'tt_a',0);
+INSERT INTO `enrollments` VALUES (2,'ip_a',0);
 /*!40000 ALTER TABLE `enrollments` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -138,7 +138,7 @@ CREATE TABLE `grade_prof` (
 
 LOCK TABLES `grade_prof` WRITE;
 /*!40000 ALTER TABLE `grade_prof` DISABLE KEYS */;
-INSERT INTO `grade_prof` VALUES ('A','QUIZ',20,20),('ADA_A','quiz',20,20),('FI_A','edsem',50,50),('FI_A','mdsem',30,30),('FI_A','quiz',20,20),('IP_A','##',-1,-1),('IP_B','##',-1,-1),('IP_B','endsem',51,51),('IP_B','midsem',30,30),('IP_B','quiz',20,20),('LA_A','endsem',50,50),('LA_A','mikdsem',30,30),('LA_A','quiz',20,20),('OS_A','##',-1,-1),('OS_A','midsem',30,30),('OS_A','quiz',20,20),('PP_A','endsem',50,50),('PP_A','midsem',30,30),('PP_A','quiz',20,20),('SEC_A','##',-1,-1),('SEC_A','quiz',20,20),('SEC_ddv','assignment_group',30,30),('SEC_ddv','ddv_practice',30,30),('SEC_ddv','journal',20,20),('SEC_ddv','midsem',20,20),('SEC101','Quiz1',30,20),('SEC101','Quiz2',30,20),('SEC102','Quiz1',30,20),('tt_a','endsem',50,50),('tt_a','midsem',30,30),('tt_a','quiz',20,20);
+INSERT INTO `grade_prof` VALUES ('ip_a','ensem',50,50),('ip_a','midsem',30,30),('ip_a','quiz',20,20);
 /*!40000 ALTER TABLE `grade_prof` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -167,7 +167,7 @@ CREATE TABLE `grade_stud` (
 
 LOCK TABLES `grade_stud` WRITE;
 /*!40000 ALTER TABLE `grade_stud` DISABLE KEYS */;
-INSERT INTO `grade_stud` VALUES ('A',521,'QUIZ',17,20,20,'##'),('A',607,'QUIZ',18,20,20,'##'),('FI_A',521,'edsem',40,50,50,'##'),('FI_A',521,'mdsem',0,30,30,'##'),('FI_A',521,'quiz',0,20,20,'##'),('FI_A',607,'edsem',42,50,50,'##'),('FI_A',607,'mdsem',0,30,30,'##'),('FI_A',607,'quiz',0,20,20,'##'),('tt_a',521,'endsem',40,50,50,'B'),('tt_a',521,'midsem',29,30,30,'B'),('tt_a',521,'quiz',20,20,20,'B'),('tt_a',607,'endsem',40,50,50,'B'),('tt_a',607,'midsem',25,30,30,'B'),('tt_a',607,'quiz',18,20,20,'B');
+INSERT INTO `grade_stud` VALUES ('ip_a',2,'ensem',40,50,50,'B'),('ip_a',2,'midsem',25,30,30,'B'),('ip_a',2,'quiz',15,20,20,'B');
 /*!40000 ALTER TABLE `grade_stud` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -193,8 +193,33 @@ CREATE TABLE `instructor` (
 
 LOCK TABLES `instructor` WRITE;
 /*!40000 ALTER TABLE `instructor` DISABLE KEYS */;
-INSERT INTO `instructor` VALUES ('aksh@gm.com','Akshay','cse','prof.'),('buddhu@gm.com','sambot','CSE','HOD'),('rebello@gm.com','rebello','ECE','professor'),('rohit@gm.com','Rohit','CSE','Professor'),('thomas@gm.com','Thomas','cse','prof.'),('victor@gm.com','victor','cse','HOD');
+INSERT INTO `instructor` VALUES ('instructor1@gmail.com','instructor1','cse','hod'),('instructor2@gmail.com','instructor2','mth','prof');
 /*!40000 ALTER TABLE `instructor` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `notification`
+--
+
+DROP TABLE IF EXISTS `notification`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `notification` (
+  `user_id` varchar(100) DEFAULT NULL,
+  `roll_no` int DEFAULT NULL,
+  `message` text,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `notification`
+--
+
+LOCK TABLES `notification` WRITE;
+/*!40000 ALTER TABLE `notification` DISABLE KEYS */;
+INSERT INTO `notification` VALUES ('instructor1@gmail.com',-1,'Your profile has been created by admin','2025-11-27 06:57:01'),('instructor2@gmail.com',-1,'Your profile has been created by admin','2025-11-27 06:58:39'),('stud',2,'New course is added CSE100','2025-11-27 08:00:50'),('instructor1@gmail.com',-1,'You have been alloted ip_a','2025-11-27 09:52:33'),('student',2,'Marks have been awarded for quiz in ip_a','2025-11-27 10:15:13'),('student',2,'Marks have been awarded for ensem in ip_a','2025-11-27 10:19:54'),('student',2,'Marks have been awarded for midsem in ip_a','2025-11-27 10:20:56'),('stud1',2,'Grades have been alloted for section ip_a','2025-11-27 10:21:00'),('instructor2@gmail.com',-1,'Your section ip_a have been updated','2025-11-27 10:27:12'),('##',2,'Your section ip_a have been updated','2025-11-27 10:27:13');
+/*!40000 ALTER TABLE `notification` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -225,7 +250,7 @@ CREATE TABLE `sections` (
 
 LOCK TABLES `sections` WRITE;
 /*!40000 ALTER TABLE `sections` DISABLE KEYS */;
-INSERT INTO `sections` VALUES ('A','TARAN_101','rebello@gm.com','csca','caca',20,'spring',2020,2),('ADA_A','CSE203','rebello@gm.com','MONDAY_TUESDAY 9:30-11:00','LHC101',1,'spring',2020,1),('FI_A','final_100','rohit@gm.com','mon','LHC',2,'spring',2020,2),('IP_A','CSE101','rohit@gm.com','MON,WED  9:30-11:00a.m','LHC 101',50,'Winter',2025,0),('IP_B','CSE101','thomas@gm.com','MON WED 9:30-11:00 A.M','LHC 201',1,'winter',2024,9),('LA_A','MTH101','thomas@gm.com','MON , TUES','LHC',200,'winter',2024,1),('OS_A','CSE203','victor@gm.com','MONDAY TUESDAY','LHC 201',0,'spring',2025,0),('PP_A','CSE333','thomas@gm.com','Tuesday Thursday 9:30-11:00 a.m','LHC 201',150,'spring',2025,1),('SEC_A','CSE201','victor@gm.com','MON Thurs 9:30-11::00am','LHC101',1,'spring',2023,1),('SEC_ddv','CSE203','rohit@gm.com','MONDAY,WEDNESDAY   9:30-11:00a.m','OLD ACAD C12',2,'winter',2025,1),('test','CSE112','rohit@gm.com','MON','LHC 101',20,'spring',2024,1),('tt_a','test_100','rebello@gm.com','mon','lhc 201',10,'spring',2024,2);
+INSERT INTO `sections` VALUES ('ip_a','CSE100','instructor2@gmail.com','monday 9:30-11:00 a.m','lhc200',90,'spring',2024,1);
 /*!40000 ALTER TABLE `sections` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -273,7 +298,7 @@ CREATE TABLE `students` (
 
 LOCK TABLES `students` WRITE;
 /*!40000 ALTER TABLE `students` DISABLE KEYS */;
-INSERT INTO `students` VALUES ('abcd@gm.com',101,'CSAM',2024),('baunu@gm.com',607,'csd',2024),('mannu@gm.com',103,'csss',2024),('rushil@gm.com',105,'cse',2024),('shanky@gm.com',521,'CSAI',2024),('taran@gm.com',101,'CSD',2024);
+INSERT INTO `students` VALUES ('student2@gmail.com',2,'cse',2024);
 /*!40000 ALTER TABLE `students` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -286,4 +311,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-11-09 16:52:45
+-- Dump completed on 2025-11-27 16:07:03
